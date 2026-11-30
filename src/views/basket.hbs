@@ -4,6 +4,7 @@
 
 <div class="basket-container">
 
+    
     <div class="basket-item">
         <img src="/images/products/test-image.jpg" alt="Produktbillede" class="basket-image">
         <div class="basket-item-details">
@@ -19,10 +20,26 @@
 
                 Husk at tilkøbe et memory card så du kan gemme dine spil!</p>
             </div>
-            <p>950.- DKK</p>
+            <div class="basket-item-price">
+                <button class="remove-item-button">Fjern</button>
+                <h1>950.- DKK</h1>
+            </div>
         </div>
     </div>
 
 </div>
+
+<div class="basket-summary">
+    <h1>Total</h1>
+    <h1>950.- DKK</h1>
+</div>
+<hr>
+
+<div class="basket-checkout">
+    <button class="checkout-button">
+        <p>Betal</p>
+    </button>
+</div>
+
 
 {{> footer}}
