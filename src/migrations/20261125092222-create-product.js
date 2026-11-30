@@ -42,7 +42,7 @@ module.exports = {
           key: "id"
         },
         onUpdate: "CASCADE",
-        onDelete: "SET NULL"
+        onDelete: "RESTRICT"
       },
       colorId: {
         type: Sequelize.INTEGER,
@@ -52,7 +52,7 @@ module.exports = {
           key: "id"
         },
         onUpdate: "CASCADE",
-        onDelete: "SET NULL"
+        onDelete: "RESTRICT"
       },
       conditionId: {
         type: Sequelize.INTEGER,
@@ -62,7 +62,7 @@ module.exports = {
           key: "id"
         },
         onUpdate: "CASCADE",
-        onDelete: "SET NULL"
+        onDelete: "RESTRICT"
       },
       createdAt: {
         allowNull: false,

@@ -19,6 +19,7 @@ module.exports = {
       { stockId: 9, change: 6 },                                // = 6
       { stockId: 10, change: 5 }, { stockId: 10, change: -1 },  // = 4
       { stockId: 11, change: 25 }, { stockId: 11, change: -5 },  // = 20
+      { stockId: 12, change: 3 }, { stockId: 12, change: -3 }, // = 0
     ];
 
     await queryInterface.bulkInsert(
