@@ -1,4 +1,4 @@
-const { Product, Color, Brand, Category, Condition, Stock } = require("../models")
+const { Product, Color, Brand, Category, Condition, Stock, StockMovement, Image, sequelize } = require("../models")
 const { Op } = require("sequelize")
 
 const getAllProducts = async (req, res) => {
@@ -17,6 +17,7 @@ const getAllProducts = async (req, res) => {
                 { model: Category },
                 { model: Condition },
                 { model: Stock },
+                { model: Image }
             ],
             order: [["createdAt", "DESC"]],
             limit: pageSize,
@@ -62,6 +63,7 @@ const getProductById = async (req, res) => {
                 { model: Category },
                 { model: Condition },
                 { model: Stock },
+                { model: Image }
             ],
         }
 
@@ -77,8 +79,26 @@ const getProductById = async (req, res) => {
 
 const createProduct = async (req, res) => {
     try {
-        const { name, sku, price, brand, variation, category, description, imagePath } = req.body;
-        const product = await Product.create({ name, sku, price, brand, variation, category, description, imagePath })
+        const { name, sku, price, description, colorId, brandId, categoryId, conditionId, quantity } = req.body;
+        const product = await sequelize.transaction(async (t) => {
+            const newProduct = await Product.create(
+                { name, sku, price, description, colorId, brandId, categoryId, conditionId },
+                { transaction: t }
+            )
+
+            const stock = await Stock.create(
+                { quantity, productId: newProduct.id },
+                { transaction: t }
+            )
+
+            if (quantity > 0) {
+                await StockMovement.create(
+                    { stockId: stock.id, change: quantity },
+                    { transaction: t }
+                )
+            }
+            return newProduct;
+        })
         res.status(201).json(product)
     } catch (error) {
         res.status(400).json({ error: error.message })
@@ -87,12 +107,47 @@ const createProduct = async (req, res) => {
 
 const updateProduct = async (req, res) => {
     try {
-        const product = await Product.findByPk(req.params.id)
+        const { name, sku, price, description, colorId, brandId, categoryId, conditionId, quantity } = req.body;
+
+        if (quantity !== undefined) {
+            const number = Number(quantity)
+            if (!Number.isInteger(number) || number < 0) {
+                return res.status(400).json({ error: "Quantity must be a non-negative integer" })
+            }
+        }
+
+        const product = await sequelize.transaction(async (t) => {
+            const existingProduct = await Product.findByPk(req.params.id, {
+                include: [{ model: Stock }],
+                transaction: t
+            })
+            if (!existingProduct) {
+                return null
+            }
+            await existingProduct.update(
+                { name, sku, price, description, colorId, brandId, categoryId, conditionId },
+                { transaction: t }
+            )
+
+            if (quantity !== undefined) {
+                const change = Number(quantity) - existingProduct.Stock.quantity
+                if (change !== 0) {
+                    await existingProduct.Stock.update(
+                        { quantity: Number(quantity) },
+                        { transaction: t }
+                    )
+                    await StockMovement.create(
+                        { change, stockId: existingProduct.Stock.id },
+                        { transaction: t }
+                    )
+                }
+
+            }
+            return existingProduct
+        })
         if (!product) {
             return res.status(404).json({ error: "Product not found" })
         }
-        const { name, sku, price, brand, variation, category, description, imagePath } = req.body;
-        await product.update({ name, sku, price, brand, variation, category, description, imagePath })
         res.json(product)
     } catch (error) {
         res.status(400).json({ error: error.message })

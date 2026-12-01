@@ -16,7 +16,6 @@ module.exports = {
         colorId: 1,
         conditionId: 2,
         description: '16-bit konsol fra 1990, testet og rengjort. Leveres med strømforsyning, AV-kabel og én controller.',
-        imagePath: '/img/snes.png',
         createdAt: now,
         updatedAt: now
       },
@@ -30,7 +29,6 @@ module.exports = {
         colorId: 1,
         conditionId: 3,
         description: '8-bit konsol fra 1987, testet og rengjort. Leveres med strømforsyning, AV-kabel og én controller.',
-        imagePath: '/img/nes.png',
         createdAt: now,
         updatedAt: now
       },
@@ -44,7 +42,6 @@ module.exports = {
         colorId: 1,
         conditionId: 3,
         description: '64-bit konsol fra 1996, testet og rengjort. Leveres med strømforsyning, AV-kabel og én controller.',
-        imagePath: '/img/n64.png',
         createdAt: now,
         updatedAt: now
       },
@@ -58,7 +55,6 @@ module.exports = {
         colorId: 2,
         conditionId: 2,
         description: '64-bit konsol fra 1996, testet og rengjort. Leveres med strømforsyning, AV-kabel og én controller.',
-        imagePath: '/img/n64-yellow.png',
         createdAt: now,
         updatedAt: now
       },
@@ -72,7 +68,6 @@ module.exports = {
         colorId: 3,
         conditionId: 3,
         description: 'Håndholdt konsol fra 1998, testet og rengjort. Skærm uden ridser. Batterier medfølger ikke.',
-        imagePath: '/img/game-boy-color.png',
         createdAt: now,
         updatedAt: now
       },
@@ -86,7 +81,6 @@ module.exports = {
         colorId: 4,
         conditionId: 3,
         description: '16-bit konsol fra 1988, testet og rengjort. Leveres med strømforsyning, AV-kabel og to controllere.',
-        imagePath: '/img/mega-drive.png',
         createdAt: now,
         updatedAt: now
       },
@@ -100,7 +94,6 @@ module.exports = {
         colorId: 5,
         conditionId: 2,
         description: '128-bit konsol fra 1999, testet og rengjort. Leveres med strømforsyning, AV-kabel og én controller.',
-        imagePath: '/img/dreamcast.png',
         createdAt: now,
         updatedAt: now
       },
@@ -114,7 +107,6 @@ module.exports = {
         colorId: 1,
         conditionId: 3,
         description: '32-bit konsol fra 1994, testet og rengjort. Leveres med strømforsyning, AV-kabel og én controller.',
-        imagePath: '/img/ps1.png',
         createdAt: now,
         updatedAt: now
       },
@@ -128,7 +120,6 @@ module.exports = {
         colorId: 4,
         conditionId: 3,
         description: 'Konsol fra 2000, testet og rengjort. Leveres med strømforsyning, AV-kabel og én controller.',
-        imagePath: '/img/ps2.png',
         createdAt: now,
         updatedAt: now
       },
@@ -142,7 +133,6 @@ module.exports = {
         colorId: null,
         conditionId: 3,
         description: 'Klassisk platformspil til SNES. PAL, kun modul. Testet og fungerer perfekt.',
-        imagePath: '/img/super-mario-world.png',
         createdAt: now,
         updatedAt: now
       },
@@ -156,7 +146,6 @@ module.exports = {
         colorId: null,
         conditionId: 1,
         description: 'Original-kompatibelt AV-kabel med composite-stik (gul/hvid/rød), 1,8 m. Passer til SNES, N64 og GameCube.',
-        imagePath: '/img/av-kabel.png',
         createdAt: now,
         updatedAt: now
       },
@@ -170,7 +159,6 @@ module.exports = {
         colorId: null,
         conditionId: 3,
         description: 'Testprodukt uden lagerstatus. Bruges til at teste visningen af produkter uden Stock.',
-        imagePath: '/img/sonic.png',
         createdAt: now,
         updatedAt: now
       }

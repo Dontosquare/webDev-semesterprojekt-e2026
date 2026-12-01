@@ -13,10 +13,11 @@ module.exports = {
         type: Sequelize.STRING
       },
       sku: {
+        unique: true,
         type: Sequelize.STRING
       },
       price: {
-        type: Sequelize.DECIMAL
+        type: Sequelize.DECIMAL(10,2)
       },
       description: {
         type: Sequelize.STRING
