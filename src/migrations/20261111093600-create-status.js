@@ -6,7 +6,7 @@ module.exports = {
    return queryInterface.createTable('Status', {
       status: DataTypes.STRING,
       type: DataTypes.STRING,
-      defaultValue: 'false',
+      defaultValue: 'pending',
       allowNull: false,
    })},
    statusid: {
