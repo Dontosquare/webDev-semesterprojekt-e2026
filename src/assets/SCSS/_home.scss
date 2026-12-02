@@ -7,7 +7,7 @@
     background-color: $color-macintosh-beige;
     margin: 3rem;
     border-radius: 25px;
-    overflow: hidden; // keeps the "Nyhed!" tab inside the rounded corner
+    overflow: hidden; 
     filter: $shadow-soft;
 }
 
@@ -57,14 +57,13 @@
     font-family: $font-lato;
     font-size: 1.1rem;
     line-height: 1.4;
-    hyphens: auto; // avoids big word gaps in justified text (uses lang="da")
     color: $color-batman-black;
 }
 
 .home__herosection__buttons {
     display: flex;
     gap: 1rem;
-    margin-top: auto; // pushes the buttons to the bottom, level with the image
+    margin-top: auto; 
     padding-top: 2rem;
 }
 
@@ -100,7 +99,7 @@
     color: $color-macintosh-beige;
 }
 
-// Stack image above text on small screens
+
 @media (max-width: 800px) {
     .home__herosection__container {
         margin: 1.5rem 1rem;
