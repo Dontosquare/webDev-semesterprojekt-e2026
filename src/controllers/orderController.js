@@ -1,24 +1,23 @@
-const { Order, Product } = require("../models")
-const { Op } = require("sequelize")
+const { Order, User } = require("../models")
 
-const getOrders = async( req, res) => {
+const getOrders = async (req, res) => {
 
     try {
-        
         const orders = await Order.findAll({
-            order: [["createdAt", "DESC"]],
             include: [
-                 { model: User }
-            ]
+                { model: User }
+            ],
+            order: [["createdAt", "DESC"]]
         });
-        res.render("admin", {orders})
+        res.json(orders)
+        console.log(orders)
     } catch (error) {
         res.status(400).json({ error: error.message })
     }
 }
 
 
-const postOrders = async( req, res) => {
+const postOrders = async (req, res) => {
     try {
         const { timeOfPurchase, invoiceNumber } = req.body
         const postOrder = await Order.create({ timeOfPurchase, invoiceNumber })
