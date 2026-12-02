@@ -9,7 +9,6 @@ const authRoutes = require("./src/routes/auth")
 
 const app = express();
 
-
 const path = require('path');
 app.use(express.static(path.join(__dirname, 'src/assets')));
 
