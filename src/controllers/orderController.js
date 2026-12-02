@@ -41,8 +41,21 @@ const postOrders = async (req, res) => {
         res.status(400).json({ error: error.message })
     }
 }
-module.exports = { getOrders, postOrders, getOrderById }
 
+const updateOrder = async (req, res) => {
+    try{
+        const { timeOfPurchase, invoiceNumber, userId } = req.body
+        const updateOrder = await Order.update(
+            { timeOfPurchase, invoiceNumber, userId },
+            { where: { id: req.params.id } }
+        )
+        res.json(updateOrder)
+    } catch (error) {
+        res.status(400).json({ error: error.message })
+    }
+}
+
+module.exports = { getOrders, postOrders, getOrderById, updateOrder }
 
 
 
