@@ -11,8 +11,8 @@
                 {{#if Images.length}}
                 <img src={{Images.0.imagePath}} alt="{{name}}">
                 {{else }}
-                  <img src="/images/products/placeholder.jpg" alt="{{name}}">
-                  {{/if}}
+                <img src="/images/products/placeholder.jpg" alt="{{name}}">
+                {{/if}}
             </div>
             <div class="card-price">
                 <p>{{price}}.- DKK</p>
@@ -24,7 +24,6 @@
         </a>
         <div class="card-footer">
             <div class="stock-status">
-                <!-- Add logic when stock is implemented -->
                 {{#if Stock.quantity}}
                 <span class="status-ball green"></span>
                 <p>På lager {{Stock.quantity}} stk.</p>
