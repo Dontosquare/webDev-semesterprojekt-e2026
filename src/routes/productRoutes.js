@@ -7,7 +7,7 @@ router.get("/products", getAllProducts)
 router.get("/search", search)
 router.get("/products/:id", getProductById)
 router.post("/products", upload.array("images", 5), createProduct)
-router.put("/products/:id", updateProduct)
+router.put("/products/:id",upload.array("images", 5), updateProduct)
 router.delete("/products/:id", deleteProduct)
 
 module.exports = router

@@ -1,5 +1,11 @@
 const { Product, Color, Brand, Category, Condition, Stock, StockMovement, Image, sequelize } = require("../models")
 const { Op } = require("sequelize")
+const fs = require("fs/promises")
+const path = require('path')
+
+// Funktion til at slette filer, hvis createProduct fejler
+const removeFiles = (files = []) =>
+    Promise.all(files.map((file) => fs.unlink(file.path).catch(() => { })))
 
 const getAllProducts = async (req, res) => {
 
@@ -79,7 +85,13 @@ const getProductById = async (req, res) => {
 
 const createProduct = async (req, res) => {
     try {
-        const { name, sku, price, description, colorId, brandId, categoryId, conditionId, quantity } = req.body;
+        const { name, sku, price, description, colorId, brandId, categoryId, conditionId } = req.body;
+        const quantity = req.body.quantity === undefined ? 0 : Number(req.body.quantity)
+
+        if (!Number.isInteger(quantity) || quantity < 0) {
+            await removeFiles(req.files)
+            return res.status(400).json({ error: "Quantity must be a non-negative integer" })
+        }
         const product = await sequelize.transaction(async (t) => {
             const newProduct = await Product.create(
                 { name, sku, price, description, colorId, brandId, categoryId, conditionId },
@@ -97,10 +109,22 @@ const createProduct = async (req, res) => {
                     { transaction: t }
                 )
             }
+
+            if (req.files?.length) {
+                await Image.bulkCreate(
+                    req.files.map((file) => ({
+                        imagePath: `/images/products/${file.filename}`,
+                        productId: newProduct.id,
+                    })),
+                    { transaction: t }
+                )
+            }
+
             return newProduct;
         })
         res.status(201).json(product)
     } catch (error) {
+        await removeFiles(req.files)
         res.status(400).json({ error: error.message })
     }
 }
@@ -112,9 +136,12 @@ const updateProduct = async (req, res) => {
         if (quantity !== undefined) {
             const number = Number(quantity)
             if (!Number.isInteger(number) || number < 0) {
+                await removeFiles(req.files)
                 return res.status(400).json({ error: "Quantity must be a non-negative integer" })
             }
         }
+
+        let oldImages = []
 
         const product = await sequelize.transaction(async (t) => {
             const existingProduct = await Product.findByPk(req.params.id, {
@@ -143,13 +170,42 @@ const updateProduct = async (req, res) => {
                 }
 
             }
+            if (req.files?.length) {
+
+                oldImages = await Image.findAll({
+                    where: { productId: existingProduct.id },
+                    transaction: t
+                })
+                await Image.destroy({
+                    where: { productId: existingProduct.id },
+                    transaction: t
+                })
+
+                await Image.bulkCreate(
+                    req.files.map((file) => ({
+                        imagePath: `/images/products/${file.filename}`,
+                        productId: existingProduct.id,
+                    })),
+                    { transaction: t }
+                )
+            }
+
             return existingProduct
         })
         if (!product) {
+            await removeFiles(req.files)
             return res.status(404).json({ error: "Product not found" })
         }
+
+        await Promise.all(
+            oldImages.map((image) =>
+                fs.unlink(path.join(__dirname, '../assets', image.imagePath)).catch(() => { })
+            )
+        )
+
         res.json(product)
     } catch (error) {
+        await removeFiles(req.files)
         res.status(400).json({ error: error.message })
     }
 }
