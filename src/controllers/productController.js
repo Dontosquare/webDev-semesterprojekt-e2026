@@ -10,7 +10,7 @@ const removeFiles = (files = []) =>
 const getAllProducts = async (req, res) => {
 
     const page = Number(req.query.page) || 1
-    const pageSize = Number(req.query.pageSize) || 10
+    const pageSize = Number(req.query.pageSize) || 12
     const where = {}
 
     try {
@@ -37,6 +37,10 @@ const getAllProducts = async (req, res) => {
             pageSize,
             totalItems: count,
             totalPages,
+            prevPage: page - 1,
+            nextPage: page + 1,
+            hasPrev: page > 1,
+            hasNext: page < totalPages
         })
     } catch (error) {
         res.status(500).json({ error: error.message })
