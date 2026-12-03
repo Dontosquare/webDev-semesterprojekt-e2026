@@ -8,8 +8,11 @@
     <div class="product-card">
         <a href="/products/{{id}}" class="product-link">
             <div class="card-image">
-                <!-- Change path for src -->
-                <img src="/images/products/test-image.jpg" alt="{{name}}">
+                {{#if Images.length}}
+                <img src={{Images.0.imagePath}} alt="{{name}}">
+                {{else }}
+                <img src="/images/products/placeholder.jpg" alt="{{name}}">
+                {{/if}}
             </div>
             <div class="card-price">
                 <p>{{price}}.- DKK</p>
@@ -21,7 +24,6 @@
         </a>
         <div class="card-footer">
             <div class="stock-status">
-                <!-- Add logic when stock is implemented -->
                 {{#if Stock.quantity}}
                 <span class="status-ball green"></span>
                 <p>På lager {{Stock.quantity}} stk.</p>

@@ -11,6 +11,7 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       Order.belongsTo(models.User, { foreignKey: "userId" });
+      Order.belongsTo(models.Status, { foreignKey: "statusId" });
     }
   }
   Order.init({

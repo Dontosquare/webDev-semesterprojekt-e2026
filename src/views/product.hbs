@@ -2,7 +2,11 @@
 <div class="product-container">
 
     <div class="product-image-section">
-        <img src="/images/products/test-image.jpg" alt="{{product.name}}">
+        {{#if product.Images.length}}
+        <img src={{product.Images.0.imagePath}} alt="{{product.name}}">
+        {{else }}
+        <img src="/images/products/placeholder.jpg" alt="{{product.name}}">
+        {{/if}}
     </div>
 
     <div class="product-information-section">

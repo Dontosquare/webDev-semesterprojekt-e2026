@@ -7,6 +7,7 @@ const session = require('express-session');
 const pageRoutes = require('./src/routes/pages');
 const productPages = require("./src/routes/productRoutes")
 const authRoutes = require("./src/routes/auth")
+const orderRoutes = require("./src/routes/orderRoutes")
 
 const app = express();
 
@@ -43,6 +44,8 @@ app.use('/', pageRoutes);
 app.use("/", productPages)
 
 app.use("/", authRoutes);
+
+app.use("/", orderRoutes);
 
 const PORT = process.env.PORT || 3000;
 
