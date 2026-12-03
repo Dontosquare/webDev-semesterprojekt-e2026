@@ -38,7 +38,17 @@
         <!-- Login popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <h1>Login?</h1>
+                <h1>Log ind</h1>
+                {{#if loginError}}
+                    <p role="alert">{{loginError}}</p>
+                {{/if}}
+                <form action="/login" method="POST">
+                    <label for="loginEmail">E-mail</label>
+                    <input id="loginEmail" type="email" name="email" autocomplete="username" required>
+                    <label for="loginPassword">Adgangskode</label>
+                    <input id="loginPassword" type="password" name="password" autocomplete="current-password" required>
+                    <button type="submit">Log ind</button>
+                </form>
                 <button class="close-button" onclick="closePopup()">Luk</button>
             </div>
         </div>
@@ -46,6 +56,9 @@
     <script>
         let loginPopup = document.getElementById('loginPopup');
         loginPopup.style.display = 'none';
+        if ({{#if showLoginPopup}}true{{else}}false{{/if}}) {
+            loginPopup.style.display = 'flex';
+        }
 
         function openPopup() {
             loginPopup.style.display = 'flex';
