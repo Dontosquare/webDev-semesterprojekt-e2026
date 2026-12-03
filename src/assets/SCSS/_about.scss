@@ -44,6 +44,12 @@
         height: 15rem;
         background-color: $color-macintosh-beige;
         border-radius: 25px;
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 25px;
+        }
     }
     .aboutContactBlock{
         display: flex;
