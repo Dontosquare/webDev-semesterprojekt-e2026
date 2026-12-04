@@ -216,11 +216,22 @@ const updateProduct = async (req, res) => {
 
 const deleteProduct = async (req, res) => {
     try {
-        const product = await Product.findByPk(req.params.id)
+        const product = await Product.findByPk(req.params.id, {
+            include: [{ model: Image }]
+        })
         if (!product) {
             return res.status(404).json({ error: "Product not found" })
         }
+        const images = product.Images
+
         await product.destroy()
+
+        await Promise.all(
+            images.map((image) =>
+                fs.unlink(path.join(__dirname, '../assets', image.imagePath)).catch(() => { })
+            )
+        )
+
         res.status(204).send();
     } catch (error) {
         res.status(500).json({ error: error.message })

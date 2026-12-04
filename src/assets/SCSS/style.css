@@ -356,7 +356,7 @@ p {
 .product-container {
   font-family: "montserrat";
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 3fr 2fr;
   grid-template-rows: repeat(2, 0.8fr);
   margin: 3rem;
 }
@@ -369,13 +369,46 @@ p {
 
 .product-image-section img {
   width: auto;
-  height: 220px;
+  height: 25rem;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .product-information-section {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.product-information-section p {
+  max-width: 25rem;
+}
+
+.included ul li {
+  margin-left: 2rem;
+}
+
+.other-images-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.thumbnail {
+  width: 7rem;
+  height: 7rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+  border-radius: 15px;
+  border: 1px solid #8C2C2B;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.thumbnail:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transform: translateY(-2px);
 }
 
 .purchase-section {
@@ -389,6 +422,29 @@ p {
   font-weight: 600;
 }
 
+.stock-status p {
+  font-size: 1rem;
+}
+
+.status-ball {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.green {
+  background-color: #15FF00;
+}
+
+.yellow {
+  background-color: #FDE806;
+}
+
+.red {
+  background-color: #f70404;
+}
+
 .button-container button {
   display: flex;
   color: #FFFFFF;
@@ -398,6 +454,30 @@ p {
   font-size: 1.3rem;
   padding: 10px 40px;
   font-weight: bold;
+}
+
+.product-specs {
+  margin-top: 1rem;
+  border-top: 1px solid #ddd;
+  padding-top: 0.75rem;
+  grid-column: 2;
+}
+.product-specs summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #8C2C2B;
+}
+.product-specs .product-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1.5rem;
+  margin: 0.75rem 0 0;
+}
+.product-specs .product-details dt {
+  font-weight: 600;
+}
+.product-specs .product-details dd {
+  margin: 0;
 }
 
 .aboutHeading {
