@@ -1,4 +1,4 @@
-const { Order, OrderLine, User, Product, Stock, sequelize } = require("../models")
+const { Order, OrderLine, StockMovement, User, Product, Stock, sequelize } = require("../models")
 
 const getOrders = async (req, res) => {
 
@@ -59,12 +59,26 @@ const postOrders = async (req, res) => {
                     quantity: item.quantity,
                     price: product.price
                 })
+                await product.Stock.update(
+                    { quantity: product.Stock.quantity - item.quantity },
+                    { transaction: t }
+                )
+                await StockMovement.create(
+                    { stockId: product.Stock.id, change: -item.quantity },
+                    {transaction: t}
+                )
             }
             const newOrder = await Order.create({
                 userId: userId,
                 statusId: 1,
                 timeOfPurchase: new Date()
             }, { transaction: t })
+
+            await newOrder.update(
+                { invoiceNumber: 1000 + newOrder.id },   // for example 1000 + the order's ID
+                { transaction: t }
+            )
+
             await OrderLine.bulkCreate(
                 lines.map(line => ({ ...line, orderId: newOrder.id })),
                 { transaction: t }
