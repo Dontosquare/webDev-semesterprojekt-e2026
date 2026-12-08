@@ -2,24 +2,32 @@
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
-  async up (queryInterface, Sequelize) {
-   return queryInterface.createTable('Status', {
-      status: DataTypes.STRING,
-      type: DataTypes.STRING,
-      defaultValue: 'pending',
-      allowNull: false,
-   })},
-   statusid: {
-    type: DataTypes.INTEGER,
-    references: {
-      model: { tableName: 'Status' },
-      key: 'id'
-    },
-    allowNull: false,
-  },
-  
+  async up(queryInterface, Sequelize) {
+    await queryInterface.createTable('Statuses', {
+      id: {
+        allowNull: false,
+        autoIncrement: true,
+        primaryKey: true,
+        type: Sequelize.INTEGER
+      },
+      statusType: {
+        allowNull: false,
+        defaultValue: 'pending',
+        type: Sequelize.STRING
+      },
+      createdAt: {
+        allowNull: false,
+        type: Sequelize.DATE
+      },
+      updatedAt: {
+        allowNull: false,
+        type: Sequelize.DATE
+      }
+    });
 
-  async down (queryInterface, Sequelize) {
-    return queryInterface.dropTable('Status');
+  },
+
+  async down(queryInterface) {
+    await queryInterface.dropTable('Statuses');
   }
 };

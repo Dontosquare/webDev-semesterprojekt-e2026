@@ -1,5 +1,85 @@
 const bcrypt = require("bcrypt");
-const { User } = require("../models");
+const { User, Role } = require("../models");
+
+const register = async (req, res, next) => {
+  const {
+    email,
+    password,
+    firstName,
+    lastName,
+    phone,
+    address,
+    postalCode,
+  } = req.body || {};
+
+  const normalizedEmail = typeof email === "string" ? email.trim() : "";
+  const requiredProfileFields = [firstName, lastName, phone, address];
+  
+  const registrationValues = {
+    email: normalizedEmail,
+    firstName: typeof firstName === "string" ? firstName : "",
+    lastName: typeof lastName === "string" ? lastName : "",
+    phone: typeof phone === "string" ? phone : "",
+    address: typeof address === "string" ? address : "",
+    postalCode: typeof postalCode === "string" ? postalCode : "",
+  };
+  
+  const parsedPostalCode =
+    postalCode === undefined ||
+    postalCode === null ||
+    (typeof postalCode === "string" && !postalCode.trim())
+      ? null
+      : Number(postalCode);
+
+  if (
+    !normalizedEmail ||
+    typeof password !== "string" ||
+    !password ||
+    requiredProfileFields.some((value) => typeof value !== "string" || !value.trim()) ||
+    parsedPostalCode === null ||
+    !Number.isInteger(parsedPostalCode) ||
+    parsedPostalCode < 0
+  ) {
+    return res.status(400).render("home", {
+      error: "Udfyld alle felter med gyldige oplysninger.",
+      showRegisterPopup: true,
+      ...registrationValues,
+    });
+  }
+
+  try {
+    const existingUser = await User.findOne({ where: { email: normalizedEmail } });
+    if (existingUser) {
+      return res.status(409).render("home", {
+        error: "Email er allerede i brug.",
+        showRegisterPopup: true,
+        ...registrationValues,
+      });
+    }
+
+    const role = await Role.findOne({ where: { name: "User" } });
+    if (!role) {
+      return next(new Error('The "User" role is missing from the database.'));
+    }
+
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
+    await User.create({
+      email: normalizedEmail,
+      hashedPassword,
+      firstName: firstName.trim(),
+      lastName: lastName.trim(),
+      phone: phone.trim(),
+      address: address.trim(),
+      postalCode: parsedPostalCode,
+      roleId: role.id,
+    });
+
+    return res.redirect("/");
+  } catch (error) {
+    return next(error);
+  }
+};
 
 const login = async (req, res, next) => {
   const { email, password } = req.body;
@@ -43,4 +123,15 @@ const login = async (req, res, next) => {
   }
 };
 
-module.exports = { login };
+const logout = (req, res, next) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return next(error);
+    }
+
+    res.clearCookie("connect.sid");
+    return res.redirect("/");
+  });
+};
+
+module.exports = { login, logout, register };

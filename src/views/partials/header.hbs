@@ -28,9 +28,15 @@
                     <a class="header__nav--link" href="/basket">
                         <p>Kurv</p>
                     </a>
-                    <a class="header__nav--link" onclick="openPopup()">
-                        <p>Login/Opret</p>
-                    </a>
+                    {{#if isLoggedIn}}
+                        <form class="header__logout-form" action="/logout" method="POST">
+                            <button class="header__nav--link" type="submit">Log ud</button>
+                        </form>
+                    {{else}}
+                        <a class="header__nav--link" onclick="openPopup()">
+                            <p>Log ind</p>
+                        </a>
+                    {{/if}}
                 </div>
             </nav>
         </header>
@@ -38,16 +44,38 @@
         <!-- Login popup -->
         <div id="loginPopup" class="popup">
             <div class="popup-content">
-                <h1>Log ind</h1>
-                {{#if loginError}}
-                    <p role="alert">{{loginError}}</p>
-                {{/if}}
-                <form action="/login" method="POST">
+                <h1 id="authHeading" class="popup-title">Log ind</h1>
+                <form id="loginForm" class="auth-form" action="/login" method="POST">
+                    {{#if loginError}}
+                        <p class="auth-error" role="alert">{{loginError}}</p>
+                    {{/if}}
                     <label for="loginEmail">E-mail</label>
                     <input id="loginEmail" type="email" name="email" autocomplete="username" required>
                     <label for="loginPassword">Adgangskode</label>
                     <input id="loginPassword" type="password" name="password" autocomplete="current-password" required>
-                    <button type="submit">Log ind</button>
+                    <button class="auth-button auth-button--primary" type="submit">Log ind</button>
+                    <button class="auth-button auth-button--secondary" type="button" onclick="showRegisterForm()">Opret konto</button>
+                </form>
+                <form id="registerForm" class="auth-form" action="/register" method="POST" hidden>
+                    {{#if error}}
+                        <p class="auth-error" role="alert">{{error}}</p>
+                    {{/if}}
+                    <label for="registerEmail">E-mail</label>
+                    <input id="registerEmail" type="email" name="email" autocomplete="email" value="{{email}}" required>
+                    <label for="registerPassword">Adgangskode</label>
+                    <input id="registerPassword" type="password" name="password" autocomplete="new-password" required>
+                    <label for="registerFirstName">Fornavn</label>
+                    <input id="registerFirstName" type="text" name="firstName" autocomplete="given-name" value="{{firstName}}" required>
+                    <label for="registerLastName">Efternavn</label>
+                    <input id="registerLastName" type="text" name="lastName" autocomplete="family-name" value="{{lastName}}" required>
+                    <label for="registerPhone">Telefon</label>
+                    <input id="registerPhone" type="tel" name="phone" autocomplete="tel" value="{{phone}}" required>
+                    <label for="registerAddress">Adresse</label>
+                    <input id="registerAddress" type="text" name="address" autocomplete="street-address" value="{{address}}" required>
+                    <label for="registerPostalCode">Postnummer</label>
+                    <input id="registerPostalCode" type="number" name="postalCode" min="0" step="1" autocomplete="postal-code" value="{{postalCode}}" required>
+                    <button class="auth-button auth-button--primary" type="submit">Opret konto</button>
+                    <button class="auth-button auth-button--secondary" type="button" onclick="showLoginForm()">Har du allerede en konto? Log ind</button>
                 </form>
                 <button class="close-button" onclick="closePopup()">Luk</button>
             </div>
@@ -55,17 +83,37 @@
 
     <script>
         let loginPopup = document.getElementById('loginPopup');
+        let authHeading = document.getElementById('authHeading');
+        let loginForm = document.getElementById('loginForm');
+        let registerForm = document.getElementById('registerForm');
         loginPopup.style.display = 'none';
-        if ({{#if showLoginPopup}}true{{else}}false{{/if}}) {
+
+        function showLoginForm() {
+            authHeading.textContent = 'Log ind';
+            loginForm.hidden = false;
+            registerForm.hidden = true;
+            loginPopup.style.display = 'flex';
+        }
+
+        function showRegisterForm() {
+            authHeading.textContent = 'Opret konto';
+            loginForm.hidden = true;
+            registerForm.hidden = false;
             loginPopup.style.display = 'flex';
         }
 
         function openPopup() {
-            loginPopup.style.display = 'flex';
+            showLoginForm();
         }
 
         function closePopup() {
             loginPopup.style.display = 'none';
+        }
+
+        if ({{#if showRegisterPopup}}true{{else}}false{{/if}}) {
+            showRegisterForm();
+        } else if ({{#if showLoginPopup}}true{{else}}false{{/if}}) {
+            showLoginForm();
         }
     </script>
 

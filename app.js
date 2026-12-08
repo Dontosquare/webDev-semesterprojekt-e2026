@@ -39,6 +39,11 @@ app.use(session({
   },
 }));
 
+app.use((req, res, next) => {
+  res.locals.isLoggedIn = Boolean(req.session.userId);
+  next();
+});
+
 const hbs = create({ extname: '.hbs' });
 // Registrerer Handlebars som Express' template engine
 app.engine('.hbs', hbs.engine);
