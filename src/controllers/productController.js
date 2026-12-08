@@ -10,7 +10,7 @@ const removeFiles = (files = []) =>
 const getAllProducts = async (req, res) => {
 
     const page = Number(req.query.page) || 1
-    const pageSize = Number(req.query.pageSize) || 10
+    const pageSize = Number(req.query.pageSize) || 12
     const where = {}
 
     try {
@@ -37,6 +37,10 @@ const getAllProducts = async (req, res) => {
             pageSize,
             totalItems: count,
             totalPages,
+            prevPage: page - 1,
+            nextPage: page + 1,
+            hasPrev: page > 1,
+            hasNext: page < totalPages
         })
     } catch (error) {
         res.status(500).json({ error: error.message })
@@ -212,11 +216,22 @@ const updateProduct = async (req, res) => {
 
 const deleteProduct = async (req, res) => {
     try {
-        const product = await Product.findByPk(req.params.id)
+        const product = await Product.findByPk(req.params.id, {
+            include: [{ model: Image }]
+        })
         if (!product) {
             return res.status(404).json({ error: "Product not found" })
         }
+        const images = product.Images
+
         await product.destroy()
+
+        await Promise.all(
+            images.map((image) =>
+                fs.unlink(path.join(__dirname, '../assets', image.imagePath)).catch(() => { })
+            )
+        )
+
         res.status(204).send();
     } catch (error) {
         res.status(500).json({ error: error.message })

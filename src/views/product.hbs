@@ -3,9 +3,9 @@
 
     <div class="product-image-section">
         {{#if product.Images.length}}
-        <img src={{product.Images.0.imagePath}} alt="{{product.name}}">
+        <img id="main-image" src={{product.Images.0.imagePath}} alt="{{product.name}}">
         {{else }}
-        <img src="/images/products/placeholder.jpg" alt="{{product.name}}">
+        <img id="main-image" src="/images/products/placeholder.jpg" alt="{{product.name}}">
         {{/if}}
     </div>
 
@@ -13,30 +13,76 @@
         <h1>{{product.name}} - {{product.Condition.name}}</h1>
 
         <p>{{product.description}}</p>
-
-        <ul> Dette medfølger i din ordre:
-            <li>1 Nintendo 64</li>
-            <li>2 Nintendo 64</li>
-            <li>Strømadapter</li>
-            <li>Videokabel</li>
-        </ul>
+        <div class="included">
+            <p>Dette medfølger i din ordre:</p>
+            <ul>
+                <li>1 Nintendo 64</li>
+                <li>2 Nintendo 64</li>
+                <li>Strømadapter</li>
+                <li>Videokabel</li>
+            </ul>
+        </div>
 
         <p>
             (OBS. Hvis original kabler har været skadet
             kan vi være forudsaget til at skifte dem ud med vores egne fra lager)
         </p>
+
     </div>
 
     <div class="other-images-section">
-        <img src="" alt="">
+        {{#each product.Images}}
+        <img class="thumbnail" src="{{imagePath}}" alt="{{../product.name}}">
+        {{/each}}
     </div>
 
     <div class="purchase-section">
+        <div class="stock-status">
+            {{#if product.Stock.quantity}}
+            <span class="status-ball green"></span>
+            <p>På lager {{product.Stock.quantity}} stk.</p>
+            {{else}}
+            <span class="status-ball red"></span>
+            <p>Ikke på lager</p>
+            {{/if}}
+        </div>
         <p>{{product.price}}.- DKK</p>
         <div class="button-container">
             <button>Tilføj til kurv</button>
         </div>
     </div>
 
+    <details class="product-specs">
+        <summary>Specifikationer</summary>
+
+        <dl class="product-details">
+            <dt>SKU</dt>
+            <dd>{{product.sku}}</dd>
+
+            <dt>Brand</dt>
+            <dd>{{product.Brand.name}}</dd>
+
+            <dt>Kategori</dt>
+            <dd>{{product.Category.name}}</dd>
+
+            {{#if product.Color}}
+            <dt>Farve</dt>
+            <dd>{{product.Color.name}}</dd>
+            {{/if}}
+
+            <dt>Stand</dt>
+            <dd>{{product.Condition.name}}</dd>
+        </dl>
+    </details>
+
 </div>
+<script>
+    const mainImage = document.getElementById('main-image')
+
+    document.querySelectorAll('.thumbnail').forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+            mainImage.src = thumb.src
+        })
+    })
+</script>
 {{> footer}}

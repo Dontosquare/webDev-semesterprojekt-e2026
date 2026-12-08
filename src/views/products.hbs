@@ -37,7 +37,39 @@
     </div>
     {{/each}}
 </div>
-<div class="show-more-container">
-    <button>Vis mere</button>
+<div class="pagination">
+    {{#if hasPrev}}
+    <a href="/products?page={{prevPage}}&pageSize={{pageSize}}" aria-label="Forrige side">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </a>
+    {{else}}
+    <span class="disabled" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </span>
+    {{/if}}
+
+    <span>Side {{page}} ud af {{totalPages}}</span>
+
+    {{#if hasNext}}
+    <a href="/products?page={{nextPage}}&pageSize={{pageSize}}" aria-label="Næste side">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+    </a>
+    {{else}}
+    <span class="disabled" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+    </span>
+    {{/if}}
 </div>
 {{> footer}}

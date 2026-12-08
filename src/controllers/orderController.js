@@ -55,7 +55,23 @@ const updateOrder = async (req, res) => {
     }
 }
 
-module.exports = { getOrders, postOrders, getOrderById, updateOrder }
+const destroyOrder = async (req, res) => {
+    try {
+        const deleted = await Order.destroy({
+            where: { id: req.params.id }
+        })
+
+        if (deleted === 0) {
+            return res.status(404).json({ error: "Order not found" })
+        }
+
+        res.json({ message: "Order deleted" })
+    } catch (error) {
+        res.status(400).json({ error: error.message })
+    }
+}
+
+module.exports = { getOrders, postOrders, getOrderById, updateOrder, destroyOrder }
 
 
 
