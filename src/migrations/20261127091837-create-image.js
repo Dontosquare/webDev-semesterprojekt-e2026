@@ -10,6 +10,7 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       imagePath: {
+        allowNull: false,
         type: Sequelize.STRING
       },
       productId: {
