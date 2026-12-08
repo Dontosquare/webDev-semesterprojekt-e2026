@@ -1,4 +1,4 @@
-const { Order, User, Product, Stock, sequelize } = require("../models")
+const { Order, OrderLine, User, Product, Stock, sequelize } = require("../models")
 
 const getOrders = async (req, res) => {
 
@@ -47,15 +47,31 @@ const postOrders = async (req, res) => {
         if (!allValid) {
             return res.status(400).json({ error: "Invalid items" })
         }
-        await sequelize.transaction(async (t) => {
+        const order = await sequelize.transaction(async (t) => {
+            const lines = []
             for (const item of items) {
                 const product = await Product.findByPk(item.productId, { transaction: t, include: [{ model: Stock }]})
-                if (!product || !product.Stock || product.Stock.stock < item.quantity) {
-                    return res.status(400).json({ error: `Product with ID ${item.productId} is not available in the requested quantity` })
+                if (!product || !product.Stock || product.Stock.quantity < item.quantity) {
+                    throw new Error(`Product with ID ${item.productId} is not available in the requested quantity` )
                 }
+                lines.push({
+                    productId: item.productId,
+                    quantity: item.quantity,
+                    price: product.price
+                })
             }
+            const newOrder = await Order.create({
+                userId: userId,
+                statusId: 1,
+                timeOfPurchase: new Date()
+            }, { transaction: t })
+            await OrderLine.bulkCreate(
+                lines.map(line => ({ ...line, orderId: newOrder.id })),
+                { transaction: t }
+            )
+            return newOrder
         })
-        res.json({ message: "Order created successfully" })
+        res.status(201).json(order)
     } catch (error) {
         res.status(400).json({ error: error.message })
     }
