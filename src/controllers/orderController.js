@@ -1,4 +1,4 @@
-const { Order, OrderLine, StockMovement, User, Product, Stock, Status, sequelize } = require("../models")
+const { Order, OrderLine, StockMovement, User, Role, Product, Stock, Status, sequelize } = require("../models")
 
 const getOrders = async (req, res) => {
 
@@ -29,6 +29,11 @@ const getOrderById = async (req, res) => {
 
         if (!order) {
             return res.status(404).json({ error: "Order not found" })
+        }
+        const user = await User.findByPk(req.session.userId, { include: [{ model: Role }] })
+        const isAdmin = user?.Role?.name === "Admin"
+        if (!isAdmin && order.userId !== req.session.userId) {
+            return res.status(403).json({ error: "Du har ikke tilladelse til at se denne ordre" })
         }
         res.json(order)
     } catch (error) {
@@ -108,7 +113,7 @@ const updateOrder = async (req, res) => {
             return res.status(400).json({ error: "Invalid statusId" })
         }
         await order.update({ statusId })
-        
+
         res.json(order)
     } catch (error) {
         res.status(400).json({ error: error.message })
