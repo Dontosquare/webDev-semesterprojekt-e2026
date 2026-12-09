@@ -62,7 +62,7 @@ const register = async (req, res, next) => {
       return next(new Error('The "User" role is missing from the database.'));
     }
 
-    const saltRounds = 10;
+    const saltRounds = parseInt(process.env.SALT_ROUNDS);
     const hashedPassword = await bcrypt.hash(password, saltRounds);
     await User.create({
       email: normalizedEmail,
