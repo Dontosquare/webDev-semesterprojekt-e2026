@@ -131,6 +131,18 @@ nav {
   outline: none;
 }
 
+.header__basket {
+  position: relative;
+}
+.header__basket span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
 .popup {
   position: fixed;
   inset: 0;
@@ -1145,30 +1157,4 @@ hr {
   height: 10rem;
 }
 
-.sidebar {
-  display: flex;
-  flex-direction: column;
-  background-color: #F3E3D1;
-  gap: 2rem;
-  padding: 5rem;
-}
-
-.sidebar-link {
-  color: #0F0F12;
-  font-family: "montserrat";
-  font-size: 1.4rem;
-  display: flex;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.logout {
-  border: none;
-  background-color: #F3E3D1;
-}
-
-.account {
-  display: flex;
-  flex-direction: row;
-  gap: 2rem;
-}/*# sourceMappingURL=style.css.map */
+/*# sourceMappingURL=style.css.map */
