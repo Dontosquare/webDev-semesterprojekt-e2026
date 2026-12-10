@@ -2,6 +2,17 @@
 @use 'mixins' as *;
 @use 'base' as *;
 
+
+body {
+  min-height: 100vh;
+}
+
+
+main:has(> footer) {
+  position: sticky;
+  top: 100vh;
+}
+
 .footer {
     background-color: $color-nintendo-red;
     display: flex;

@@ -2,37 +2,33 @@
 
 <h1 class="basket-title">Kurv</h1>
 
-<div class="basket-container">
+<div class="basket-container" id="basket-items"></div>
 
-    
+<template id="basket-item-template">
     <div class="basket-item">
-        <img src="/images/products/test-image.jpg" alt="Produktbillede" class="basket-image">
+        <img class="basket-image" alt="">
         <div class="basket-item-details">
             <div class="basket-item-description">
-                <h3>Nintendo 64</h3>
-                <p>Playstation 2 konsol med Controller og alle kabler
-
-                Følgende medfølger:
-                Playstation 2 konsol
-                Dual Shock 2 Controller
-                Strømadapter
-                Videokabel
-
-                Husk at tilkøbe et memory card så du kan gemme dine spil!</p>
+                <h3></h3>
+                <div class="quantity-picker">
+                    <button type="button" class="quantity-minus" aria-label="Færre">−</button>
+                    <span class="quantity-value"></span>
+                    <button type="button" class="quantity-plus" aria-label="Flere">+</button>
+                </div>
             </div>
             <div class="basket-item-price">
                 <button class="remove-item-button">Fjern</button>
-                <h1>950.- DKK</h1>
+                <h1></h1>
             </div>
         </div>
     </div>
-
-</div>
+</template>
 
 <div class="basket-summary">
     <h1>Total</h1>
-    <h1>950.- DKK</h1>
+    <h1 id="basket-total"></h1>
 </div>
+
 <hr>
 
 <div class="basket-checkout">
