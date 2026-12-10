@@ -1,0 +1,25 @@
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'base' as *;
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    background-color: $color-macintosh-beige;
+    gap: 2rem;
+    padding: 5rem;
+  }
+
+.sidebar-link {
+    color: $color-batman-black;
+    font-family: $font-montserrat;
+    font-size: 1.4rem;
+    display: flex;
+    text-decoration: none;
+    cursor: pointer;
+}
+.logout {
+    border: none;
+    background-color: $color-macintosh-beige;
+}

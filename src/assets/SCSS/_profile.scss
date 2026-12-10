@@ -1,0 +1,10 @@
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'base' as *;
+
+.account {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}

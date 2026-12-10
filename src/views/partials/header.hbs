@@ -29,9 +29,9 @@
                         <p>Kurv</p>
                     </a>
                     {{#if isLoggedIn}}
-                        <form class="header__logout-form" action="/logout" method="POST">
-                            <button class="header__nav--link" type="submit">Log ud</button>
-                        </form>
+                        <a class="header__nav--link" href="/profile">
+                        <p>Min profil</p>
+                    </a>
                     {{else}}
                         <a class="header__nav--link" onclick="openPopup()">
                             <p>Log ind</p>
