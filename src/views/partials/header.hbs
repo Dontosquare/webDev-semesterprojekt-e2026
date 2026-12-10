@@ -25,9 +25,10 @@
                     <a class="header__nav--link" href="/contact">
                         <p>Kontakt</p>
                     </a>
-                    <a class="header__nav--link" href="/basket">
+                    <a class="header__nav--link header__basket" href="/basket">
                         <p>Kurv</p>
-                    </a>
+                        <span id="header-basket-total"></span>
+                        </a>
                     {{#if isLoggedIn}}
                         <form class="header__logout-form" action="/logout" method="POST">
                             <button class="header__nav--link" type="submit">Log ud</button>
