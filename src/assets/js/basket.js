@@ -89,3 +89,49 @@ const renderBasket = () => {
 }
 
 renderBasket()
+
+const checkout = async () => {
+    const basket = JSON.parse(localStorage.getItem("basket")) || []
+    const message = document.querySelector("#basket-message")
+    if (basket.length === 0) {
+        message.textContent = "Din kurv er tom"
+        return
+    }
+    const items = basket.map((item) => ({ productId: item.productId, quantity: item.quantity }))
+        const guestForm = document.querySelector("#guest-form")
+        let guest = null
+            if (guestForm) {
+            if (!guestForm.checkValidity()) {
+                guestForm.reportValidity()
+                return
+            }
+            guest = {
+                email: document.querySelector("#guest-email").value,
+                firstName: document.querySelector("#guest-firstName").value,
+                lastName: document.querySelector("#guest-lastName").value,
+                phone: document.querySelector("#guest-phone").value,
+                address: document.querySelector("#guest-address").value,
+                postalCode: document.querySelector("#guest-postalCode").value
+            }
+        }
+        const response = await fetch("/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items, guest })
+    })
+    const data = await response.json()
+
+        if (!response.ok) {
+        message.textContent = data.error
+    } else {
+        localStorage.removeItem("basket")
+        updateHeaderTotal()
+        renderBasket()
+        message.textContent = "Tak for din ordre! Ordrenummer: " + data.invoiceNumber
+    }
+}
+
+const checkoutButton = document.querySelector(".checkout-button")
+if (checkoutButton) {
+    checkoutButton.addEventListener("click", checkout)
+}

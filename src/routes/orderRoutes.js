@@ -4,7 +4,7 @@ const { getOrders, postOrders, getOrderById, updateOrder, destroyOrder } = requi
 const { requireLogin, requireAdmin } = require("../middleware/authMiddleware")
 
 router.get("/orders", requireAdmin, getOrders)
-router.post("/orders", requireLogin, postOrders)
+router.post("/orders", postOrders)
 router.get("/orders/:id", requireLogin, getOrderById)
 router.put("/orders/update/:id", requireAdmin, updateOrder)
 router.delete("/orders/delete/:id", requireAdmin, destroyOrder)

@@ -955,6 +955,15 @@ hr {
   font-weight: bold;
 }
 
+#basket-message {
+  flex: 1;
+  max-width: none;
+  text-align: center;
+  font-family: "montserrat";
+  font-weight: 700;
+  font-size: 30px;
+}
+
 .quantity-picker {
   display: inline-flex;
   align-items: center;

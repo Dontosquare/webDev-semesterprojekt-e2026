@@ -43,25 +43,54 @@ const getOrderById = async (req, res) => {
 
 const postOrders = async (req, res) => {
     try {
-        const userId = req.session.userId
-        if (!userId) 
-            return res.status(401).json({ error: "Du skal være logget ind" })
-        const { items } = req.body
+        let userId = req.session.userId
+        const { items, guest } = req.body
+
         if (!Array.isArray(items) || items.length === 0) {
             return res.status(400).json({ error: "Items are required" })
         }
-        const allValid =items.every((item) =>
+        const allValid = items.every((item) =>
             Number.isInteger(item?.productId) && item.productId > 0 &&
             Number.isInteger(item?.quantity) && item.quantity > 0)
         if (!allValid) {
             return res.status(400).json({ error: "Invalid items" })
         }
+
+        
+        if (!userId) {
+            const fields = [guest?.email, guest?.firstName, guest?.lastName, guest?.phone, guest?.address]
+            const guestValid = fields.every((value) => typeof value === "string" && value.trim() !== "")
+            const postalCodeValid = String(guest?.postalCode ?? "").trim() !== "" && Number.isInteger(Number(guest?.postalCode))
+            if (!guestValid || !postalCodeValid) {
+                return res.status(400).json({ error: "Udfyld dine oplysninger" })
+            }
+        }
+
         const order = await sequelize.transaction(async (t) => {
             const lines = []
+
+           
+            if (!userId) {
+                const guestRole = await Role.findOne({ where: { name: "Guest" }, transaction: t })
+                if (!guestRole) {
+                    throw new Error("Guest role is missing")
+                }
+                const guestUser = await User.create({
+                    email: guest.email.trim(),
+                    firstName: guest.firstName.trim(),
+                    lastName: guest.lastName.trim(),
+                    phone: guest.phone.trim(),
+                    address: guest.address.trim(),
+                    postalCode: Number(guest.postalCode),
+                    roleId: guestRole.id
+                }, { transaction: t })
+                userId = guestUser.id
+            }
+
             for (const item of items) {
-                const product = await Product.findByPk(item.productId, { transaction: t, include: [{ model: Stock }]})
+                const product = await Product.findByPk(item.productId, { transaction: t, include: [{ model: Stock }] })
                 if (!product || !product.Stock || product.Stock.quantity < item.quantity) {
-                    throw new Error(`Product with ID ${item.productId} is not available in the requested quantity` )
+                    throw new Error(`Product with ID ${item.productId} is not available in the requested quantity`)
                 }
                 lines.push({
                     productId: item.productId,
@@ -74,16 +103,17 @@ const postOrders = async (req, res) => {
                 )
                 await StockMovement.create(
                     { stockId: product.Stock.id, change: -item.quantity },
-                    {transaction: t}
+                    { transaction: t }
                 )
             }
+
             const newOrder = await Order.create({
                 userId: userId,
                 statusId: 1,
                 timeOfPurchase: new Date()
             }, { transaction: t })
             await newOrder.update(
-                { invoiceNumber: 1000 + newOrder.id }, 
+                { invoiceNumber: 1000 + newOrder.id },
                 { transaction: t }
             )
             await OrderLine.bulkCreate(

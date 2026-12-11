@@ -1,6 +1,7 @@
 {{> header}}
 
 <h1 class="basket-title">Kurv</h1>
+<p id="basket-message"></p>
 
 <div class="basket-container" id="basket-items"></div>
 
@@ -30,6 +31,29 @@
 </div>
 
 <hr>
+
+{{#unless isLoggedIn}}
+<form id="guest-form" class="guest-form">
+    <h2>Dine oplysninger</h2>
+    <label for="guest-email">E-mail</label>
+    <input id="guest-email" type="email" required>
+    
+    <label for="guest-firstName">Fornavn</label>
+    <input id="guest-firstName" type="text" required>
+
+    <label for="guest-lastName">Efternavn</label>
+    <input id="guest-lastName" type="text" required>
+
+    <label for="guest-phone">Telefon</label>
+    <input id="guest-phone" type="tel" required>
+
+    <label for="guest-address">Adresse</label>
+    <input id="guest-address" type="text" required>
+
+    <label for="guest-postalCode">Postnummer</label>
+    <input id="guest-postalCode" type="text" required>
+</form>
+{{/unless}}
 
 <div class="basket-checkout">
     <button class="checkout-button">
