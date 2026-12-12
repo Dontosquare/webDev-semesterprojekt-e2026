@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+const nodemailer = require('nodemailer') 
 
 const port = Number(process.env.SMTP_PORT || 587);
 const transporter = nodemailer.createTransport({
@@ -11,4 +11,4 @@ const transporter = nodemailer.createTransport({
     pass: process.env.SMTP_PASS
   }
 });
-export default transporter;
+module.exports = transporter

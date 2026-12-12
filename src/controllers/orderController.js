@@ -1,4 +1,5 @@
 const { Order, OrderLine, StockMovement, User, Role, Product, Stock, Status, sequelize } = require("../models")
+const { sendOrderConfirmation } = require("../services/orderMail")
 
 const getOrders = async (req, res) => {
 
@@ -122,6 +123,7 @@ const postOrders = async (req, res) => {
             )
             return newOrder
         })
+        sendOrderConfirmation(order.id).catch((error) => console.error("Mailfejl:", error.message))
         res.status(201).json(order)
     } catch (error) {
         res.status(400).json({ error: error.message })
