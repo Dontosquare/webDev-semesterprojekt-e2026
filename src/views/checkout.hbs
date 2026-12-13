@@ -1,1 +1,101 @@
-<h1>Dette er vores checkout</h1>
+{{> header}}
+
+<h1 class="checkout-title">Kassen</h1>
+
+<div class="checkout">
+    <div class="checkout-left">
+        <h2>Levering &amp; betaling</h2>
+
+        <h3>1. Kundeinformation</h3>
+        <div class="checkout-card">
+            {{#unless isLoggedIn}}
+            <form id="guest-form" class="guest-form">
+                <div class="field field-wide">
+                    <label for="guest-email">E-mail</label>
+                    <input id="guest-email" type="email" required>
+                </div>
+                <div class="field">
+                    <label for="guest-firstName">Fornavn</label>
+                    <input id="guest-firstName" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="guest-lastName">Efternavn</label>
+                    <input id="guest-lastName" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="guest-phone">Telefon</label>
+                    <input id="guest-phone" type="tel" required>
+                </div>
+                <div class="field">
+                    <label for="guest-address">Adresse</label>
+                    <input id="guest-address" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="guest-postalCode">Postnr.</label>
+                    <input id="guest-postalCode" type="number" required>
+                </div>
+            </form>
+            {{else}}
+            <p>Du er logget ind, så vi bruger oplysningerne fra din konto.</p>
+            {{/unless}}
+        </div>
+
+        <h3>2. Levering</h3>
+        <fieldset class="checkout-card" disabled>
+            <label><input type="radio" name="delivery" checked> Afhentning i butik / Lager (Fredericia) - 0 kr.</label>
+            <label><input type="radio" name="delivery"> DAO Pakkeshop - 39 kr.</label>
+            <label><input type="radio" name="delivery"> PostNord Hjemmelevering - 49 kr.</label>
+        </fieldset>
+
+        <h3>3. Betalingsmetode</h3>
+        <fieldset class="checkout-card" disabled>
+            <label><input type="radio" name="payment"> Visa / Mastercard</label>
+            <label><input type="radio" name="payment" checked> Gratis kupon</label>
+
+            <div class="field field-wide">
+                <label>Kortnummer</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>Udløbsdato</label>
+                <input type="text">
+            </div>
+            <div class="field">
+                <label>CVV</label>
+                <input type="text">
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="checkout-right">
+        <h2>Ordreoversigt</h2>
+
+        <div class="checkout-card">
+            <h3>Din ordre</h3>
+            <div id="summary-items"></div>
+
+            <template id="summary-item-template">
+                <div class="summary-item">
+                    <img alt="">
+                    <p class="summary-name"></p>
+                    <p class="summary-price"></p>
+                </div>
+            </template>
+
+            <hr>
+            <div class="summary-row"><span>Subtotal:</span><span id="summary-subtotal"></span></div>
+            <div class="summary-row"><span>Fragt:</span><span>0,00 kr.</span></div>
+            <div class="summary-row"><span>Heraf moms (25%):</span><span id="summary-vat"></span></div>
+            <hr>
+            <div class="summary-row summary-total"><span>Total</span><span id="summary-total"></span></div>
+            <div class="summary-row"><span>Ekskl. moms:</span><span id="summary-ex-vat"></span></div>
+
+            <p id="basket-message"></p>
+            <button type="button" class="checkout-button">Betal</button>
+
+            <label class="terms"><input type="checkbox"> Jeg accepterer handelsbetingelserne for GameCreators ApS</label>
+        </div>
+    </div>
+</div>
+
+{{> footer}}

@@ -987,6 +987,17 @@ hr {
   cursor: default;
 }
 
+.to-checkout {
+  margin: 1.5rem 0 4rem;
+  padding: 1rem 3rem;
+  border-radius: 25px;
+  background-color: #8C2C2B;
+  color: #FFFFFF;
+  font-family: "montserrat";
+  font-weight: 700;
+  text-decoration: none;
+}
+
 @media (max-width: 600px) {
   .basket-container .basket-item,
   .basket-container .basket-item .basket-item-details {
@@ -1214,4 +1225,186 @@ hr {
   display: flex;
   flex-direction: row;
   gap: 2rem;
+}
+
+.checkout-title {
+  text-align: center;
+  font-family: "montserrat";
+  font-size: 2.2rem;
+  padding: 2.5rem 1rem;
+}
+
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 3rem;
+  padding: 2rem max(2rem, (100% - 75rem) / 2) 4rem;
+  background-color: #F3E3D1;
+  font-family: "montserrat";
+}
+.checkout h2,
+.checkout h3 {
+  margin: 0 0 1rem;
+  padding: 0;
+  text-align: left;
+  color: #0F0F12;
+  -webkit-text-stroke: 0;
+  font-family: "montserrat";
+  font-weight: 700;
+}
+.checkout h2 {
+  font-size: 1.6rem;
+}
+.checkout h3 {
+  font-size: 1.3rem;
+}
+.checkout p {
+  max-width: none;
+  margin: 0;
+}
+.checkout hr {
+  width: 100%;
+  margin: 1.2rem 0;
+}
+.checkout .checkout-card {
+  margin: 0 0 2rem;
+  padding: 1.5rem;
+  background-color: #FFFFFF;
+  border: 1px solid #8C2C2B;
+  border-radius: 25px;
+  box-shadow: 0 6px 6px 0 rgba(0, 0, 0, 0.2), 0 6px 6px 0 rgba(0, 0, 0, 0.19);
+}
+.checkout .guest-form,
+.checkout fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.checkout fieldset > label {
+  grid-column: 1/-1;
+  font-weight: 600;
+}
+.checkout input[type=radio],
+.checkout input[type=checkbox] {
+  accent-color: #8C2C2B;
+  margin-right: 0.5rem;
+}
+.checkout .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.checkout .field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.checkout .field input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  border: 1px solid #0F0F12;
+  border-radius: 25px;
+  font-family: "montserrat";
+}
+.checkout .field input:focus {
+  border-color: #1E8089;
+  outline: 3px solid rgba(30, 128, 137, 0.2);
+}
+.checkout .field input:disabled {
+  border-color: #999;
+  background-color: #FFFFFF;
+}
+.checkout .field-wide {
+  grid-column: 1/-1;
+}
+.checkout .summary-item {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.checkout .summary-item img {
+  width: 4.5rem;
+  height: 4.5rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.checkout .summary-item .summary-name,
+.checkout .summary-item .summary-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.checkout .summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+}
+.checkout .summary-total {
+  font-size: 1.4rem;
+}
+.checkout #basket-message {
+  margin: 1rem 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+.checkout .checkout-button {
+  width: 100%;
+  margin: 1rem 0;
+  padding: 1.2rem;
+  border: none;
+  border-radius: 25px;
+  background-color: #8C2C2B;
+  color: #FFFFFF;
+  font-family: "montserrat";
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.checkout .terms {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8C2C2B;
+}
+
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(90%, 40rem);
+  margin: 4rem auto;
+  padding: 3rem 2rem;
+  text-align: center;
+  font-family: "montserrat";
+  background-color: #F3E3D1;
+  border: 1px solid #8C2C2B;
+  border-radius: 25px;
+  box-shadow: 0 6px 6px 0 rgba(0, 0, 0, 0.2), 0 6px 6px 0 rgba(0, 0, 0, 0.19);
+}
+.confirmation p {
+  max-width: none;
+  margin: 0;
+}
+.confirmation .confirmation-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #8C2C2B;
+}
+.confirmation .confirmation-link {
+  margin-top: 1rem;
+  padding: 1rem 2.5rem;
+  border-radius: 25px;
+  background-color: #8C2C2B;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .checkout {
+    grid-template-columns: 1fr;
+  }
 }/*# sourceMappingURL=style.css.map */

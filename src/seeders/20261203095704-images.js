@@ -17,7 +17,7 @@ module.exports = {
       { imagePath: '/images/products/product_8_3.webp', productId: 8, createdAt: now, updatedAt: now },
       { imagePath: '/images/products/product_8_4.webp', productId: 8, createdAt: now, updatedAt: now },
       { imagePath: '/images/products/product_8_5.webp', productId: 8, createdAt: now, updatedAt: now },
-      { imagePath: '/images/products/product_9.png', productId: 9, createdAt: now, updatedAt: now },
+      { imagePath: '/images/products/product_9.webp', productId: 9, createdAt: now, updatedAt: now },
       { imagePath: '/images/products/product_10.webp', productId: 10, createdAt: now, updatedAt: now },
       { imagePath: '/images/products/product_11.webp', productId: 11, createdAt: now, updatedAt: now },
       { imagePath: '/images/products/product_12.webp', productId: 12, createdAt: now, updatedAt: now }

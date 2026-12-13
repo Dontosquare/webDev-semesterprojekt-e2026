@@ -150,6 +150,17 @@ hr {
   }
 }
 
+.to-checkout {
+  margin: 1.5rem 0 4rem;
+  padding: 1rem 3rem;
+  border-radius: 25px;
+  background-color: $color-nintendo-red;
+  color: $color-ghost-white;
+  font-family: $font-montserrat;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 @media (max-width: 600px) {
   .basket-container .basket-item,
   .basket-container .basket-item .basket-item-details {

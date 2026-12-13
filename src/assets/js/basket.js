@@ -36,6 +36,35 @@ document.querySelectorAll(".add-to-basket").forEach((button) => {
     })
 })
 
+const formatPrice = (amount) => amount.toLocaleString("da-DK", { minimumFractionDigits: 2 }) + " kr."
+
+const renderSummary = () => {
+    const container = document.querySelector("#summary-items")
+    if (!container) return   // we're not on the checkout page
+
+    const template = document.querySelector("#summary-item-template")
+    const basket = JSON.parse(localStorage.getItem("basket")) || []
+    let total = 0
+
+    container.innerHTML = ""
+
+    for (const item of basket) {
+        const element = template.content.cloneNode(true)
+        element.querySelector("img").src = item.image
+        element.querySelector(".summary-name").textContent = `${item.name} x ${item.quantity}`
+        element.querySelector(".summary-price").textContent = formatPrice(item.price * item.quantity)
+        total += item.price * item.quantity
+        container.appendChild(element)
+    }
+
+    document.querySelector("#summary-subtotal").textContent = formatPrice(total)
+    document.querySelector("#summary-total").textContent = formatPrice(total)
+    document.querySelector("#summary-vat").textContent = formatPrice(total * 0.2)
+    document.querySelector("#summary-ex-vat").textContent = formatPrice(total * 0.8)
+}
+
+renderSummary()
+
 updateHeaderTotal()
 
 const removeFromBasket = (productId) => {
@@ -125,9 +154,7 @@ const checkout = async () => {
         message.textContent = data.error
     } else {
         localStorage.removeItem("basket")
-        updateHeaderTotal()
-        renderBasket()
-        message.textContent = "Tak for din ordre! Ordrenummer: " + data.invoiceNumber
+        window.location.href = "/order-confirmation?number=" + data.invoiceNumber
     }
 }
 
