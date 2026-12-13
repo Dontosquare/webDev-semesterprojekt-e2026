@@ -11,6 +11,8 @@ router.get('/about', (req, res) => res.render('about'));
 router.get('/contact', (req, res) => res.render('contact'));
 router.get('/admin', (req, res) => res.render('admin'));
 router.get('/basket', (req, res) => res.render('basket'));
+router.get('/admin/products', (req, res) => res.render('admin-products'));
+router.get('/admin/users', (req, res) => res.render('admin-users'));
 
 // Eksporterer routes, så vi kan bruge den i app.js
 module.exports = router;

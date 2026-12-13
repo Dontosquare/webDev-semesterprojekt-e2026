@@ -25,6 +25,7 @@
         flex-direction: column;
         gap: 2rem;
         padding: 4rem;
+        width: 100%;
         h1{
             font-family: "montserrat";
             font-size: 2rem;
@@ -34,7 +35,7 @@
             display: flex;
             flex-direction: row;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: 5rem;
             padding: 2rem 0;
             .adminDashboardBlock{
@@ -60,16 +61,17 @@
             border-width: 2px;
             border-style: solid;
         }
-        .adminDashboardLogo{
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            img{
-                width: 10rem;
-                height: 10rem;
-            }
-        }
+    }
+}
+
+.adminDashboardLogo{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    img{
+        width: 10rem;
+        height: 10rem;
     }
 }
