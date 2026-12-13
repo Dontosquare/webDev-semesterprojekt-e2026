@@ -4,6 +4,7 @@ const express = require('express');
 // Importerer express routing modul
 const router = express.Router();
 
+
 // Laver routing til alle vores sider, så vi kan bruge dem i app.js
 router.get('/', (req, res) => res.render('home'));
 router.get('/product', (req, res) => res.render('product'));
@@ -11,6 +12,9 @@ router.get('/about', (req, res) => res.render('about'));
 router.get('/contact', (req, res) => res.render('contact'));
 router.get('/admin', (req, res) => res.render('admin'));
 router.get('/basket', (req, res) => res.render('basket'));
+router.get('/checkout', (req, res) => res.render('checkout'));
+router.get('/profile', (req, res) => res.render('user/profile'));
+router.get('/order-confirmation', (req, res) => res.render('order-confirmation', { orderNumber: req.query.number }));
 router.get('/admin/products', (req, res) => res.render('admin-products'));
 router.get('/admin/users', (req, res) => res.render('admin-users'));
 

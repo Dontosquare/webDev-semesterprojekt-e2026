@@ -98,6 +98,19 @@ nav {
   outline: none;
 }
 
+.header__basket {
+  position: relative;
+
+  span {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+}
+
 .popup {
   position: fixed;
   inset: 0;

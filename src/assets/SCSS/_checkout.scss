@@ -1,0 +1,204 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.checkout-title {
+  text-align: center;
+  font-family: $font-montserrat;
+  font-size: 2.2rem;
+  padding: 2.5rem 1rem;
+}
+
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 3rem;
+  padding: 2rem max(2rem, calc((100% - 75rem) / 2)) 4rem;
+  background-color: $color-macintosh-beige;
+  font-family: $font-montserrat;
+
+  h2,
+  h3 {
+    margin: 0 0 1rem;
+    padding: 0;
+    text-align: left;
+    color: $color-batman-black;
+    -webkit-text-stroke: 0;
+    font-family: $font-montserrat;
+    font-weight: 700;
+  }
+
+  h2 { font-size: 1.6rem; }
+  h3 { font-size: 1.3rem; }
+
+  p {
+    max-width: none;
+    margin: 0;
+  }
+
+  hr {
+    width: 100%;
+    margin: 1.2rem 0;
+  }
+
+  .checkout-card {
+    margin: 0 0 2rem;
+    padding: 1.5rem;
+    background-color: $color-ghost-white;
+    border: 1px solid $color-nintendo-red;
+    border-radius: 25px;
+    @include box-shadow;
+  }
+
+  .guest-form,
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  fieldset > label {
+    grid-column: 1 / -1;
+    font-weight: 600;
+  }
+
+  input[type="radio"],
+  input[type="checkbox"] {
+    accent-color: $color-nintendo-red;
+    margin-right: 0.5rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      border: 1px solid $color-batman-black;
+      border-radius: 25px;
+      font-family: $font-montserrat;
+
+      &:focus {
+        border-color: $color-trident-teal;
+        outline: 3px solid rgba($color-trident-teal, 0.2);
+      }
+
+      &:disabled {
+        border-color: #999;
+        background-color: $color-ghost-white;
+      }
+    }
+  }
+
+  .field-wide { grid-column: 1 / -1; }
+
+  .summary-item {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    img {
+      width: 4.5rem;
+      height: 4.5rem;
+      object-fit: contain;
+    }
+
+    .summary-name,
+    .summary-price {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+
+  .summary-total {
+    font-size: 1.4rem;
+  }
+
+  #basket-message {
+    margin: 1rem 0 0;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .checkout-button {
+    width: 100%;
+    margin: 1rem 0;
+    padding: 1.2rem;
+    border: none;
+    border-radius: 25px;
+    background-color: $color-nintendo-red;
+    color: $color-ghost-white;
+    font-family: $font-montserrat;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .terms {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: $color-nintendo-red;
+  }
+}
+
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: min(90%, 40rem);
+  margin: 4rem auto;
+  padding: 3rem 2rem;
+  text-align: center;
+  font-family: $font-montserrat;
+  background-color: $color-macintosh-beige;
+  border: 1px solid $color-nintendo-red;
+  border-radius: 25px;
+  @include box-shadow;
+
+  p {
+    max-width: none;
+    margin: 0;
+  }
+
+  .confirmation-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $color-nintendo-red;
+  }
+
+  .confirmation-link {
+    margin-top: 1rem;
+    padding: 1rem 2.5rem;
+    border-radius: 25px;
+    background-color: $color-nintendo-red;
+    color: $color-ghost-white;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .checkout {
+    grid-template-columns: 1fr;
+  }
+}
+
+

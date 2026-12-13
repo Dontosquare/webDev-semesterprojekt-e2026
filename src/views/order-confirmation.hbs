@@ -1,0 +1,13 @@
+{{> header}}
+
+<div class="confirmation">
+    <h1>Tak for din ordre!</h1>
+    {{#if orderNumber}}
+    <p>Dit ordrenummer er</p>
+    <p class="confirmation-number">{{orderNumber}}</p>
+    {{/if}}
+    <p>Vi har sendt en ordrebekræftelse til din e-mail.</p>
+    <a href="/home" class="confirmation-link">Tilbage til forsiden</a>
+</div>
+
+{{> footer}}
