@@ -23,13 +23,26 @@ const app = express();
 //   console.warn('SESSION_SECRET is unset; using a temporary secret for local development.');
 // }
 
+//LOKAL SECRET SESSION TOKEN
+const sessionSecret = process.env.SESSION_SECRET ||
+  (process.env.NODE_ENV === 'production' ? null : randomBytes(32).toString('hex'));
+
+if (!sessionSecret) {
+  throw new Error('SESSION_SECRET must be set in production to enable login sessions.');
+}
+
+if (!process.env.SESSION_SECRET) {
+  console.warn('SESSION_SECRET is unset; using a temporary secret for local development.');
+}
+
 const path = require('path');
 app.use(express.static(path.join(__dirname, 'src/assets')));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(session({
-  secret: process.env.SESSION_SECRET,
+  // secret: process.env.SESSION_SECRET,
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
   cookie: {
