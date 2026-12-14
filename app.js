@@ -9,6 +9,7 @@ const pageRoutes = require('./src/routes/pages');
 const productPages = require("./src/routes/productRoutes")
 const authRoutes = require("./src/routes/auth")
 const orderRoutes = require("./src/routes/orderRoutes")
+const contactRoutes = require("./src/routes/contact")
 
 const app = express();
 
@@ -72,6 +73,8 @@ app.use("/", productPages)
 app.use("/", authRoutes);
 
 app.use("/", orderRoutes);
+
+app.use("/", contactRoutes);
 
 const PORT = process.env.PORT || 3000;
 
