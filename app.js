@@ -13,18 +13,7 @@ const contactRoutes = require("./src/routes/contact")
 
 const app = express();
 
-// const sessionSecret = process.env.SESSION_SECRET ||
-//   (process.env.NODE_ENV === 'production' ? null : randomBytes(32).toString('hex'));
 
-// if (!sessionSecret) {
-//   throw new Error('SESSION_SECRET must be set in production to enable login sessions.');
-// }
-
-// if (!process.env.SESSION_SECRET) {
-//   console.warn('SESSION_SECRET is unset; using a temporary secret for local development.');
-// }
-
-//LOKAL SECRET SESSION TOKEN
 const sessionSecret = process.env.SESSION_SECRET ||
   (process.env.NODE_ENV === 'production' ? null : randomBytes(32).toString('hex'));
 
