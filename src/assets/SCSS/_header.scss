@@ -150,7 +150,7 @@ nav {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    font-family: $font-lato;
+    font-family: $font-montserrat;
 
     &[hidden] {
       display: none;
@@ -171,7 +171,7 @@ nav {
       border-radius: 0.75rem;
       background-color: $color-ghost-white;
       color: $color-batman-black;
-      font-family: $font-lato;
+      font-family: $font-montserrat;
       font-size: 1rem;
 
       &:focus {
@@ -197,7 +197,7 @@ nav {
       padding: 0.7rem 1rem;
       border: 1px solid transparent;
       border-radius: 25px;
-      font-family: $font-lato;
+      font-family: $font-montserrat;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
@@ -243,7 +243,7 @@ nav {
     border-radius: 25px;
     background-color: $color-nintendo-red;
     color: $color-ghost-white;
-    font-family: $font-lato;
+    font-family: $font-montserrat;
     font-weight: 700;
     cursor: pointer;
 
