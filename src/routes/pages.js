@@ -3,6 +3,7 @@ const express = require('express');
 
 // Importerer express routing modul
 const router = express.Router();
+const { User } = require('../models');
 
 
 // Laver routing til alle vores sider, så vi kan bruge dem i app.js
@@ -16,7 +17,24 @@ router.get('/checkout', (req, res) => res.render('checkout'));
 router.get('/profile', (req, res) => res.render('user/profile'));
 router.get('/order-confirmation', (req, res) => res.render('order-confirmation', { orderNumber: req.query.number }));
 router.get('/admin/products', (req, res) => res.render('admin-products'));
-router.get('/admin/users', (req, res) => res.render('admin-users'));
+router.get('/admin/users', async (req, res, next) => {
+    try {
+        const users = await User.findAll({
+            attributes: ['id', 'firstName', 'lastName', 'email'],
+            order: [['id', 'ASC']],
+            raw: true
+        });
+
+        res.render('admin-users', {
+            users: users.map(user => ({
+                ...user,
+                fullName: `${user.firstName} ${user.lastName}`
+            }))
+        });
+    } catch (error) {
+        next(error);
+    }
+});
 
 // Eksporterer routes, så vi kan bruge den i app.js
 module.exports = router;

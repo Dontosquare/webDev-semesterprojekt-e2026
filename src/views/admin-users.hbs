@@ -6,14 +6,31 @@
             <h1>Brugere</h1>
         </div>
 
-        <div class="adminUser">
-            <p>Navn</p>
-            <p>|</p>
-            <p>Brugernavn</p>
-            <p>|</p>
-            <p>Email</p>
-            <p>|</p>
-            <p>Region</p>
+        <div class="adminUsersOverview">
+            <div class="adminUsersTableWrapper">
+                <table class="adminUsersTable">
+                    <thead>
+                        <tr>
+                            <th>Fulde navn</th>
+                            <th>Email</th>
+                            <th>Bruger-ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each users}}
+                            <tr>
+                                <td>{{fullName}}</td>
+                                <td>{{email}}</td>
+                                <td>{{id}}</td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td colspan="3" class="adminUsersEmpty">Ingen brugere fundet.</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
         </div>
 
         <div class="adminDashboardLogo">
