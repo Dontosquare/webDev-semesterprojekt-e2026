@@ -37,22 +37,35 @@ nav {
   display: flex;
   justify-content: end;
   align-items: center;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .header__nav--link {
   display: flex;
-  justify-content: end;
+  justify-content: center;
+  align-items: center;
+  min-width: 8rem;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid $color-macintosh-beige;
+  border-radius: 25px;
   font-family: $font-montserrat;
-  color: $color-macintosh-beige;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: $color-nintendo-red;
+  background-color: $color-macintosh-beige;
   text-decoration: none;
-  margin-right: 3rem;
-  font-size: 1.2rem;
   cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+
+  p {
+    margin: 0;
+  }
 }
 
 .header__nav--link:hover {
-  text-decoration: underline;
+  background-color: transparent;
+  color: $color-macintosh-beige;
 }
 
 .header__logout-form {
@@ -150,7 +163,7 @@ nav {
     display: flex;
     flex-direction: column;
     gap: 0.55rem;
-    font-family: $font-lato;
+    font-family: $font-montserrat;
 
     &[hidden] {
       display: none;
@@ -171,7 +184,7 @@ nav {
       border-radius: 0.75rem;
       background-color: $color-ghost-white;
       color: $color-batman-black;
-      font-family: $font-lato;
+      font-family: $font-montserrat;
       font-size: 1rem;
 
       &:focus {
@@ -197,7 +210,7 @@ nav {
       padding: 0.7rem 1rem;
       border: 1px solid transparent;
       border-radius: 25px;
-      font-family: $font-lato;
+      font-family: $font-montserrat;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
@@ -243,7 +256,7 @@ nav {
     border-radius: 25px;
     background-color: $color-nintendo-red;
     color: $color-ghost-white;
-    font-family: $font-lato;
+    font-family: $font-montserrat;
     font-weight: 700;
     cursor: pointer;
 
