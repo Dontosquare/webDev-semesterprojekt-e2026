@@ -13,21 +13,12 @@
         <h1>{{product.name}} - {{product.Condition.name}}</h1>
 
         <p>{{product.description}}</p>
-        <div class="included">
-            <p>Dette medfølger i din ordre:</p>
-            <ul>
-                <li>1 Nintendo 64</li>
-                <li>2 Nintendo 64</li>
-                <li>Strømadapter</li>
-                <li>Videokabel</li>
-            </ul>
-        </div>
-
-        <p>
-            (OBS. Hvis original kabler har været skadet
-            kan vi være forudsaget til at skifte dem ud med vores egne fra lager)
-        </p>
-
+            {{#if isConsole}}
+            <p>
+            (OBS. Hvis originale kabler har været beskadiget,
+            kan vi være nødsaget til at skifte dem ud med vores egne fra lager)
+            </p>
+            {{/if}}
     </div>
 
     <div class="other-images-section">

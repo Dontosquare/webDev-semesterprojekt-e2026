@@ -81,7 +81,10 @@ const getProductById = async (req, res) => {
         if (!product) {
             return res.status(404).json({ error: "Product not found" })
         }
-        res.render("product", { product: product.get({ plain: true }) })
+        res.render("product", {
+        product: product.get({ plain: true }),
+        isConsole: product.categoryId === 1
+        })
     } catch (error) {
         res.status(500).json({ error: error.message })
     }
