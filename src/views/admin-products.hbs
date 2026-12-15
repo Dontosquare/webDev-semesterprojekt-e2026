@@ -7,15 +7,143 @@
         </div>
         
         <div class="adminProductsButton">
-            <button>
+            <button type="button" id="openCreateProduct">
                 <p>Tilføj nyt produkt</p>
             </button>
         </div>
 
         <div class="adminProductsOverview">
-
+            <div class="adminProductsTableWrapper">
+                <table class="adminProductsTable">
+                    <thead>
+                        <tr>
+                            <th>Produkt-ID</th>
+                            <th>Navn</th>
+                            <th>SKU</th>
+                            <th>Pris</th>
+                            <th>Beskrivelse</th>
+                            <th>Lager</th>
+                            <th>Handlinger</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each products}}
+                            <tr>
+                                <td>{{id}}</td>
+                                <td>{{name}}</td>
+                                <td>{{sku}}</td>
+                                <td>{{price}} DKK</td>
+                                <td>{{description}}</td>
+                                <td>{{quantity}}</td>
+                                <td class="adminProductsActions">
+                                    <button type="button" class="adminProductsPreview" data-product-id="{{id}}" data-image-count="{{imageCount}}">
+                                        Forhåndsvis billed{{#if imageCount}}er{{else}}e{{/if}}
+                                    </button>
+                                    <button type="button" class="adminProductsEdit" data-product-id="{{id}}">Rediger</button>
+                                    <button type="button" class="adminProductsDelete" data-product-id="{{id}}">Slet</button>
+                                </td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td colspan="7" class="adminProductsEmpty">Ingen produkter fundet.</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
         </div>
 
+        <div class="adminProductWizard" id="adminProductWizard" hidden>
+            <div class="adminProductWizardDialog" role="dialog" aria-modal="true" aria-labelledby="adminProductWizardTitle">
+                <button type="button" class="adminProductWizardClose" aria-label="Luk">&times;</button>
+
+                <div class="adminProductWizardHeader">
+                    <p id="adminProductWizardStepLabel">Trin 1 af 3</p>
+                    <h2 id="adminProductWizardTitle">Opret produkt</h2>
+                </div>
+
+                <div class="adminProductWizardProgress" aria-hidden="true">
+                    <span class="isActive" data-wizard-progress="1"></span>
+                    <span data-wizard-progress="2"></span>
+                    <span data-wizard-progress="3"></span>
+                </div>
+
+                <p class="adminProductWizardError" id="adminProductWizardError" role="alert" hidden></p>
+
+                <form id="adminProductForm" enctype="multipart/form-data">
+                    <div class="adminProductWizardStep" data-wizard-step="1">
+                        <label for="productName">Produktnavn</label>
+                        <input id="productName" name="name" type="text" required>
+
+                        <label for="productSku">SKU</label>
+                        <input id="productSku" name="sku" type="text" required>
+
+                        <label for="productPrice">Pris</label>
+                        <input id="productPrice" name="price" type="number" min="0" step="0.01" required>
+
+                        <label for="productDescription">Beskrivelse</label>
+                        <textarea id="productDescription" name="description" rows="4" required></textarea>
+                    </div>
+
+                    <div class="adminProductWizardStep" data-wizard-step="2" hidden>
+                        <label for="productBrand">Mærke</label>
+                        <select id="productBrand" name="brandId" required>
+                            <option value="">Vælg mærke</option>
+                            {{#each brands}}
+                                <option value="{{id}}">{{name}}</option>
+                            {{/each}}
+                        </select>
+
+                        <label for="productCategory">Kategori</label>
+                        <select id="productCategory" name="categoryId" required>
+                            <option value="">Vælg kategori</option>
+                            {{#each categories}}
+                                <option value="{{id}}">{{name}}</option>
+                            {{/each}}
+                        </select>
+
+                        <label for="productColor">Farve</label>
+                        <input id="productColor" name="color" type="text" placeholder="Fx. Rød" required>
+
+                        <label for="productCondition">Stand</label>
+                        <select id="productCondition" name="conditionId">
+                            <option value="">Ingen stand</option>
+                            {{#each conditions}}
+                                <option value="{{id}}">{{name}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+
+                    <div class="adminProductWizardStep" data-wizard-step="3" hidden>
+                        <label for="productQuantity">Lagerantal</label>
+                        <input id="productQuantity" name="quantity" type="number" min="0" step="1" value="0" required>
+
+                        <label for="productImages">Produktbilleder</label>
+                        <input id="productImages" name="images" type="file" accept="image/*" multiple>
+                        <p class="adminProductWizardHint">Ved redigering erstatter nye billeder de gamle billeder.</p>
+                    </div>
+
+                    <div class="adminProductWizardActions">
+                        <button type="button" class="adminProductWizardBack" hidden>Tilbage</button>
+                        <button type="button" class="adminProductWizardNext">Næste</button>
+                        <button type="submit" class="adminProductWizardSubmit" hidden>Gem produkt</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="adminProductPreview" id="adminProductPreview" hidden>
+            <div class="adminProductPreviewDialog" role="dialog" aria-modal="true" aria-labelledby="adminProductPreviewTitle">
+                <button type="button" class="adminProductPreviewClose" aria-label="Luk">&times;</button>
+                <div class="adminProductPreviewHeader">
+                    <p>Produktbilleder</p>
+                    <h2 id="adminProductPreviewTitle">Produktnavn</h2>
+                </div>
+                <div class="adminProductPreviewImages" id="adminProductPreviewImages"></div>
+            </div>
+        </div>
+
+        <script src="/js/admin-products.js"></script>
         <div class="adminDashboardLogo">
             <img src="/images/gclogobeige.webp" alt="Gamecreators Logo">
         </div>

@@ -1,0 +1,46 @@
+{{> header}}
+<div class="adminMain">
+    {{> admin-burger}}
+    <div class="adminOrders">
+        <div class="adminOrdersHeader">
+            <h1>Ordrer</h1>
+        </div>
+
+        <div class="adminOrdersOverview">
+            <div class="adminOrdersTableWrapper">
+                <table class="adminOrdersTable">
+                    <thead>
+                        <tr>
+                            <th>Ordre-ID</th>
+                            <th>Fakturanummer</th>
+                            <th>Kunde</th>
+                            <th>Email</th>
+                            <th>Dato</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each orders}}
+                            <tr>
+                                <td>{{id}}</td>
+                                <td>{{invoiceNumber}}</td>
+                                <td>{{customerName}}</td>
+                                <td>{{customerEmail}}</td>
+                                <td>{{purchaseDate}}</td>
+                                <td>{{status}}</td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td colspan="6" class="adminOrdersEmpty">Ingen ordrer fundet.</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="adminDashboardLogo">
+            <img src="/images/gclogobeige.webp" alt="Gamecreators Logo">
+        </div>
+    </div>
+</div>

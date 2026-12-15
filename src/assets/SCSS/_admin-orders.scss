@@ -1,0 +1,80 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'base' as *;
+
+.adminOrders{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 4rem;
+    width: 100%;
+    min-width: 0;
+
+    h1{
+        font-family: "montserrat";
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    .adminOrdersOverview{
+        padding: 2rem;
+        border: 1px solid $color-batman-black;
+        background-color: $color-ghost-white;
+
+        .adminOrdersTableWrapper{
+            overflow-x: auto;
+        }
+
+        .adminOrdersTable{
+            width: 100%;
+            border-collapse: collapse;
+            font-family: "lato";
+
+            th,
+            td{
+                padding: 1.25rem 1.75rem;
+                text-align: left;
+                vertical-align: middle;
+            }
+
+            th{
+                border-bottom: 1px solid $color-batman-black;
+                font-size: 0.85rem;
+                font-weight: 700;
+            }
+
+            td{
+                border-bottom: 1px solid rgba($color-batman-black, 0.18);
+                font-size: 1rem;
+            }
+
+            tbody tr:last-child td{
+                border-bottom: none;
+            }
+
+            tbody tr:hover{
+                background-color: rgba($color-macintosh-beige, 0.45);
+            }
+
+            .adminOrdersEmpty{
+                padding: 2rem 1rem;
+                text-align: center;
+                color: rgba($color-batman-black, 0.65);
+            }
+        }
+    }
+}
+
+@media (max-width: 768px){
+    .adminOrders{
+        padding: 2rem 1.5rem;
+
+        .adminOrdersOverview{
+            padding: 1.5rem 1rem;
+
+            .adminOrdersTable{
+                min-width: 50rem;
+            }
+        }
+    }
+}

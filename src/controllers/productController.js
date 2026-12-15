@@ -7,6 +7,27 @@ const path = require('path')
 const removeFiles = (files = []) =>
     Promise.all(files.map((file) => fs.unlink(file.path).catch(() => { })))
 
+const findOrCreateColor = async (name, transaction) => {
+    const normalizedName = typeof name === "string" ? name.trim() : ""
+    if (!normalizedName) {
+        return null
+    }
+
+    const existingColor = await Color.findOne({
+        where: sequelize.where(
+            sequelize.fn("LOWER", sequelize.col("name")),
+            normalizedName.toLowerCase()
+        ),
+        transaction
+    })
+
+    if (existingColor) {
+        return existingColor
+    }
+
+    return Color.create({ name: normalizedName }, { transaction })
+}
+
 const getAllProducts = async (req, res) => {
 
     const page = Number(req.query.page) || 1
@@ -92,7 +113,7 @@ const getProductById = async (req, res) => {
 
 const createProduct = async (req, res) => {
     try {
-        const { name, sku, price, description, colorId, brandId, categoryId, conditionId } = req.body;
+        const { name, sku, price, description, brandId, categoryId, conditionId, color } = req.body;
         const quantity = req.body.quantity === undefined ? 0 : Number(req.body.quantity)
 
         if (!Number.isInteger(quantity) || quantity < 0) {
@@ -100,8 +121,18 @@ const createProduct = async (req, res) => {
             return res.status(400).json({ error: "Quantity must be a non-negative integer" })
         }
         const product = await sequelize.transaction(async (t) => {
+            const colorRecord = await findOrCreateColor(color, t)
             const newProduct = await Product.create(
-                { name, sku, price, description, colorId, brandId, categoryId, conditionId },
+                {
+                    name,
+                    sku,
+                    price,
+                    description,
+                    colorId: colorRecord?.id ?? null,
+                    brandId,
+                    categoryId,
+                    conditionId
+                },
                 { transaction: t }
             )
 
@@ -138,7 +169,7 @@ const createProduct = async (req, res) => {
 
 const updateProduct = async (req, res) => {
     try {
-        const { name, sku, price, description, colorId, brandId, categoryId, conditionId, quantity } = req.body;
+        const { name, sku, price, description, brandId, categoryId, conditionId, quantity, color } = req.body;
 
         if (quantity !== undefined) {
             const number = Number(quantity)
@@ -152,16 +183,35 @@ const updateProduct = async (req, res) => {
 
         const product = await sequelize.transaction(async (t) => {
             const existingProduct = await Product.findByPk(req.params.id, {
+                attributes: [
+                    'id',
+                    'name',
+                    'sku',
+                    'price',
+                    'description',
+                    'brandId',
+                    'categoryId',
+                    'colorId',
+                    'conditionId'
+                ],
                 include: [{ model: Stock }],
                 transaction: t
             })
             if (!existingProduct) {
                 return null
             }
-            await existingProduct.update(
-                { name, sku, price, description, colorId, brandId, categoryId, conditionId },
-                { transaction: t }
-            )
+            const colorRecord = await findOrCreateColor(color, t)
+            const productValues = {
+                name,
+                sku,
+                price,
+                description,
+                brandId,
+                categoryId,
+                conditionId,
+                colorId: colorRecord?.id ?? null
+            }
+            await existingProduct.update(productValues, { transaction: t })
 
             if (quantity !== undefined) {
                 const change = Number(quantity) - existingProduct.Stock.quantity
@@ -220,6 +270,7 @@ const updateProduct = async (req, res) => {
 const deleteProduct = async (req, res) => {
     try {
         const product = await Product.findByPk(req.params.id, {
+            attributes: ['id'],
             include: [{ model: Image }]
         })
         if (!product) {

@@ -25,4 +25,23 @@ const requireAdmin = async (req, res, next) => {
     }
 }
 
-module.exports = { requireLogin, requireAdmin }
+const requireAdminPage = async (req, res, next) => {
+    try {
+        if (!req.session.userId) {
+            return res.redirect('/admin')
+        }
+
+        const user = await User.findByPk(req.session.userId, {
+            include: [{ model: Role }]
+        })
+        if (!user || user.Role?.name !== "Admin") {
+            return res.redirect('/admin')
+        }
+
+        next()
+    } catch (error) {
+        next(error)
+    }
+}
+
+module.exports = { requireLogin, requireAdmin, requireAdminPage }

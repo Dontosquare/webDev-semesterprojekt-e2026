@@ -75,3 +75,71 @@
         height: 10rem;
     }
 }
+
+.adminLogin{
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: $color-macintosh-beige;
+
+    .adminLoginCard{
+        width: min(100%, 32rem);
+        padding: 3rem;
+        border: 1px solid $color-batman-black;
+        background-color: $color-ghost-white;
+
+        img{
+            display: block;
+            width: 8rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        h1{
+            margin: 0 0 2rem;
+            font-family: "montserrat";
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            font-family: "lato";
+
+            label{
+                font-weight: 700;
+            }
+
+            input{
+                padding: 0.75rem 1rem;
+                border: 1px solid $color-batman-black;
+                font-family: "lato";
+                font-size: 1rem;
+            }
+
+            button{
+                margin-top: 1rem;
+                padding: 0.85rem 1.5rem;
+                border: none;
+                background-color: $color-nintendo-red;
+                color: $color-ghost-white;
+                font-family: "lato";
+                font-size: 1.1rem;
+                font-weight: 700;
+                cursor: pointer;
+            }
+        }
+
+        .adminLoginError{
+            margin: 0 0 1.5rem;
+            padding: 0.75rem 1rem;
+            border: 1px solid $color-nintendo-red;
+            color: $color-nintendo-red;
+            font-family: "lato";
+            font-weight: 700;
+        }
+    }
+}

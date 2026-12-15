@@ -123,6 +123,49 @@ const login = async (req, res, next) => {
   }
 };
 
+const adminLogin = async (req, res, next) => {
+  const { email, password } = req.body || {};
+
+  if (
+    typeof email !== "string" ||
+    typeof password !== "string" ||
+    !email.trim() ||
+    !password
+  ) {
+    return res.status(400).render("admin-login", {
+      loginError: "Indtast både e-mail og adgangskode.",
+    });
+  }
+
+  try {
+    const user = await User.findOne({
+      where: { email: email.trim() },
+      include: [{ model: Role }],
+    });
+    const passwordMatches =
+      typeof user?.hashedPassword === "string" &&
+      await bcrypt.compare(password, user.hashedPassword);
+
+    if (!passwordMatches || user?.Role?.name !== "Admin") {
+      return res.status(401).render("admin-login", {
+        loginError: "Forkert e-mail, adgangskode eller administratorrettigheder.",
+      });
+    }
+
+    await new Promise((resolve, reject) => {
+      req.session.regenerate((error) => error ? reject(error) : resolve());
+    });
+    req.session.userId = user.id;
+    await new Promise((resolve, reject) => {
+      req.session.save((error) => error ? reject(error) : resolve());
+    });
+
+    return res.redirect("/admin");
+  } catch (error) {
+    return next(error);
+  }
+};
+
 const logout = (req, res, next) => {
   req.session.destroy((error) => {
     if (error) {
@@ -134,4 +177,4 @@ const logout = (req, res, next) => {
   });
 };
 
-module.exports = { login, logout, register };
+module.exports = { adminLogin, login, logout, register };

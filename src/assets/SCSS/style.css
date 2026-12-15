@@ -129,11 +129,6 @@ nav {
   border: none;
 }
 
-.header__input::-moz-placeholder {
-  font-family: "montserrat";
-  color: #0F0F12;
-}
-
 .header__input::placeholder {
   font-family: "montserrat";
   color: #0F0F12;
@@ -407,8 +402,7 @@ p {
 .card-image img {
   width: 100%;
   height: 220px;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   display: block;
 }
 
@@ -482,7 +476,7 @@ p {
 }
 
 .card-footer button:hover {
-  background-color: rgb(108.7868852459, 34.1901639344, 33.4131147541);
+  background-color: rgb(42.6615236258%, 13.4079074253%, 13.1031822565%);
   cursor: pointer;
 }
 
@@ -530,8 +524,7 @@ p {
 .product-image-section img {
   width: auto;
   height: 25rem;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 
 .product-information-section {
@@ -558,8 +551,7 @@ p {
 .thumbnail {
   width: 7rem;
   height: 7rem;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   border-radius: 15px;
   border: 1px solid #8C2C2B;
   cursor: pointer;
@@ -667,7 +659,6 @@ p {
 }
 .aboutText p {
   margin: 2.5rem 12.5rem 2.5rem 12.5rem;
-  max-width: -moz-fit-content;
   max-width: fit-content;
 }
 
@@ -688,8 +679,7 @@ p {
 .aboutContact .aboutContactImage img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   border-radius: 25px;
 }
 .aboutContact .aboutContactBlock {
@@ -709,7 +699,6 @@ p {
   font-size: 1rem;
   font-weight: bold;
   text-align: center;
-  max-width: -moz-fit-content;
   max-width: fit-content;
   padding: 0 1rem;
 }
@@ -741,8 +730,7 @@ p {
 .contact-image img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 
 .contact-heading {
@@ -765,7 +753,6 @@ p {
 }
 .contact-heading p {
   width: 80%;
-  max-width: -moz-fit-content;
   max-width: fit-content;
   font-family: "montserrat";
   font-size: 1.2rem;
@@ -784,7 +771,6 @@ p {
   font-family: "montserrat";
   font-size: 1.2rem;
   font-weight: bold;
-  max-width: -moz-fit-content;
   max-width: fit-content;
 }
 .contact-card form {
@@ -889,8 +875,7 @@ p {
 .basket-container .basket-item .basket-image {
   width: 9rem;
   height: 9rem;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 .basket-container .basket-item .basket-item-details {
   display: flex;
@@ -1050,8 +1035,7 @@ hr {
 
 .home__herosection__image {
   width: 40%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   border: 8px solid #8C2C2B;
   border-radius: 24px;
   flex-shrink: 0;
@@ -1104,7 +1088,7 @@ hr {
   color: #F3E3D1;
 }
 .home__herosection__btn--primary:hover {
-  background-color: rgb(108.7868852459, 34.1901639344, 33.4131147541);
+  background-color: rgb(42.6615236258%, 13.4079074253%, 13.1031822565%);
 }
 
 .home__herosection__btn--secondary {
@@ -1154,8 +1138,7 @@ hr {
 }
 
 .home__slide .home__herosection__image--product {
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   background-color: #FFFFFF;
   padding: 1rem;
 }
@@ -1193,8 +1176,7 @@ hr {
 .home__popular .product-card img {
   width: 100%;
   height: 9rem;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 .home__popular .product-card h3 {
   font-size: 1.1rem;
@@ -1245,8 +1227,7 @@ hr {
 .category img {
   width: 100%;
   height: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   display: block;
   filter: brightness(0.75);
   transition: transform 0.3s;
@@ -1407,6 +1388,66 @@ hr {
   height: 10rem;
 }
 
+.adminLogin {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: #F3E3D1;
+}
+.adminLogin .adminLoginCard {
+  width: min(100%, 32rem);
+  padding: 3rem;
+  border: 1px solid #0F0F12;
+  background-color: #FFFFFF;
+}
+.adminLogin .adminLoginCard img {
+  display: block;
+  width: 8rem;
+  margin: 0 auto 1.5rem;
+}
+.adminLogin .adminLoginCard h1 {
+  margin: 0 0 2rem;
+  font-family: "montserrat";
+  font-size: 2rem;
+  text-align: center;
+}
+.adminLogin .adminLoginCard form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: "lato";
+}
+.adminLogin .adminLoginCard form label {
+  font-weight: 700;
+}
+.adminLogin .adminLoginCard form input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #0F0F12;
+  font-family: "lato";
+  font-size: 1rem;
+}
+.adminLogin .adminLoginCard form button {
+  margin-top: 1rem;
+  padding: 0.85rem 1.5rem;
+  border: none;
+  background-color: #8C2C2B;
+  color: #FFFFFF;
+  font-family: "lato";
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.adminLogin .adminLoginCard .adminLoginError {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #8C2C2B;
+  color: #8C2C2B;
+  font-family: "lato";
+  font-weight: 700;
+}
+
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -1418,7 +1459,8 @@ hr {
 .sidebar-link {
   color: #0F0F12;
   font-family: "montserrat";
-  font-size: 1.4rem;
+  font-size: 1.5rem;
+  font-weight: bold;
   display: flex;
   text-decoration: none;
   cursor: pointer;
@@ -1535,8 +1577,7 @@ hr {
 .checkout .summary-item img {
   width: 4.5rem;
   height: 4.5rem;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
 }
 .checkout .summary-item .summary-name,
 .checkout .summary-item .summary-price {
@@ -1622,11 +1663,249 @@ hr {
   gap: 2rem;
   padding: 4rem;
   width: 100%;
+  min-width: 0;
 }
 .adminMain .adminProducts h1 {
   font-family: "montserrat";
   font-size: 2rem;
   font-weight: bold;
+}
+.adminProductWizardOpen {
+  overflow: hidden;
+}
+
+.adminMain .adminProducts .adminProductPreviewOpen {
+  overflow: hidden;
+}
+.adminMain .adminProducts .adminProductPreview {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: rgba(15, 15, 18, 0.68);
+}
+.adminMain .adminProducts .adminProductPreview[hidden] {
+  display: none;
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewDialog {
+  position: relative;
+  width: min(100%, 52rem);
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding: 3rem;
+  border: 1px solid #0F0F12;
+  background-color: #FFFFFF;
+  font-family: "montserrat";
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background-color: #F3E3D1;
+  color: #0F0F12;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewHeader {
+  margin-bottom: 2rem;
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewHeader p {
+  margin: 0 0 0.5rem;
+  color: rgba(15, 15, 18, 0.65);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewHeader h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  text-align: left;
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewImages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewImages img {
+  width: 100%;
+  height: 18rem;
+  object-fit: contain;
+  padding: 1rem;
+  border: 1px solid rgba(15, 15, 18, 0.18);
+  background-color: #F3E3D1;
+}
+.adminMain .adminProducts .adminProductPreview .adminProductPreviewImages .adminProductPreviewEmpty {
+  grid-column: 1/-1;
+  margin: 0;
+  padding: 2rem;
+  text-align: center;
+  color: rgba(15, 15, 18, 0.65);
+}
+.adminProductWizard {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: rgba(15, 15, 18, 0.68);
+}
+.adminProductWizard[hidden] {
+  display: none;
+}
+.adminProductWizard .adminProductWizardDialog {
+  position: relative;
+  width: min(100%, 42rem);
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  padding: 3rem;
+  border: 1px solid #0F0F12;
+  background-color: #FFFFFF;
+  font-family: "montserrat";
+}
+.adminProductWizard .adminProductWizardClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background-color: #F3E3D1;
+  color: #0F0F12;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.adminProductWizard .adminProductWizardHeader {
+  margin-bottom: 1.5rem;
+}
+.adminProductWizard .adminProductWizardHeader p {
+  margin: 0 0 0.5rem;
+  color: rgba(15, 15, 18, 0.65);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.adminProductWizard .adminProductWizardHeader h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 2rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.adminProductWizard .adminProductWizardProgress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+.adminProductWizard .adminProductWizardProgress span {
+  height: 0.35rem;
+  border-radius: 999px;
+  background-color: rgba(15, 15, 18, 0.18);
+}
+.adminProductWizard .adminProductWizardProgress span.isActive {
+  background-color: #8C2C2B;
+}
+.adminProductWizard .adminProductWizardError {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #8C2C2B;
+  color: #8C2C2B;
+  font-weight: 700;
+}
+.adminProductWizard form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.adminProductWizard .adminProductWizardStep {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.adminProductWizard .adminProductWizardStep[hidden] {
+  display: none;
+}
+.adminProductWizard .adminProductWizardStep label {
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+.adminProductWizard .adminProductWizardStep input,
+.adminProductWizard .adminProductWizardStep select,
+.adminProductWizard .adminProductWizardStep textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(15, 15, 18, 0.45);
+  background-color: #FFFFFF;
+  font-family: "montserrat";
+  font-size: 1rem;
+}
+.adminProductWizard .adminProductWizardStep textarea {
+  resize: vertical;
+}
+.adminProductWizard .adminProductWizardHint {
+  margin: 0;
+  color: rgba(15, 15, 18, 0.65);
+  font-size: 0.85rem;
+}
+.adminProductWizard .adminProductWizardActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.adminProductWizard .adminProductWizardActions button {
+  padding: 0.85rem 1.5rem;
+  border: none;
+  border-radius: 25px;
+  background-color: #8C2C2B;
+  color: #FFFFFF;
+  font-family: "montserrat";
+  font-weight: 700;
+  cursor: pointer;
+}
+.adminProductWizard .adminProductWizardActions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.adminProductWizard .adminProductWizardActions .adminProductWizardBack {
+  margin-right: auto;
+  background-color: #F3E3D1;
+  color: #0F0F12;
+}
+
+.adminMain .adminProducts .adminProductsActions {
+  display: flex;
+  gap: 0.75rem;
+  white-space: nowrap;
+}
+.adminMain .adminProducts .adminProductsActions button {
+  padding: 0.45rem 0.85rem;
+  border: none;
+  border-radius: 25px;
+  font-family: "montserrat";
+  font-weight: 700;
+  cursor: pointer;
+}
+.adminMain .adminProducts .adminProductsActions .adminProductsEdit {
+  background-color: #F3E3D1;
+  color: #0F0F12;
+}
+.adminMain .adminProducts .adminProductsActions .adminProductsPreview {
+  background-color: #1E8089;
+  color: #FFFFFF;
+}
+.adminMain .adminProducts .adminProductsActions .adminProductsDelete {
+  background-color: #8C2C2B;
+  color: #FFFFFF;
 }
 .adminMain .adminProducts .adminProductsButton {
   display: flex;
@@ -1649,13 +1928,61 @@ hr {
 .adminMain .adminProducts .adminProductsOverview {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 10rem;
-  border-color: #0F0F12;
-  border-width: 2px;
-  border-style: solid;
+  padding: 1.5rem 2rem;
+  border: none;
+  background-color: #FFFFFF;
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTableWrapper {
+  overflow-x: auto;
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "montserrat";
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable th,
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable td {
+  padding: 1.25rem 1.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable th {
+  border-bottom: 2px solid #0F0F12;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable td {
+  border-bottom: 1px solid rgba(15, 15, 18, 0.18);
+  font-size: 1.05rem;
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable tbody tr:last-child td {
+  border-bottom: none;
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable tbody tr:hover {
+  background-color: rgba(243, 227, 209, 0.45);
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable th:first-child,
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable td:first-child {
+  width: 1%;
+  white-space: nowrap;
+}
+.adminMain .adminProducts .adminProductsOverview .adminProductsTable .adminProductsEmpty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: rgba(15, 15, 18, 0.65);
 }
 
+@media (max-width: 768px) {
+  .adminMain .adminProducts {
+    padding: 2rem 1.5rem;
+  }
+  .adminMain .adminProducts .adminProductsOverview {
+    padding: 1.5rem 1rem;
+  }
+  .adminMain .adminProducts .adminProductsOverview .adminProductsTable {
+    min-width: 52rem;
+  }
+}
 .adminUsers {
   display: flex;
   flex-direction: column;
@@ -1671,17 +1998,124 @@ hr {
 }
 .adminUsers .adminUsersOverview {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem;
-  border-color: #0F0F12;
-  border-width: 2px;
-  border-style: solid;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  border: none;
+  background-color: #FFFFFF;
 }
-.adminUsers .adminUsersOverview p {
+.adminUsers .adminUsersOverview .adminUsersTableWrapper {
+  overflow-x: auto;
+}
+.adminUsers .adminUsersOverview .adminUsersTable {
+  width: 100%;
+  border-collapse: collapse;
   font-family: "montserrat";
-  font-size: 1.2rem;
+}
+.adminUsers .adminUsersOverview .adminUsersTable th,
+.adminUsers .adminUsersOverview .adminUsersTable td {
+  padding: 1.25rem 1.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+.adminUsers .adminUsersOverview .adminUsersTable th {
+  border-bottom: 2px solid #0F0F12;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.adminUsers .adminUsersOverview .adminUsersTable td {
+  border-bottom: 1px solid rgba(15, 15, 18, 0.18);
+  font-size: 1.05rem;
+}
+.adminUsers .adminUsersOverview .adminUsersTable tbody tr:last-child td {
+  border-bottom: none;
+}
+.adminUsers .adminUsersOverview .adminUsersTable tbody tr:hover {
+  background-color: rgba(243, 227, 209, 0.45);
+}
+.adminUsers .adminUsersOverview .adminUsersTable th:last-child,
+.adminUsers .adminUsersOverview .adminUsersTable td:last-child {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+.adminUsers .adminUsersOverview .adminUsersTable .adminUsersEmpty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: rgba(15, 15, 18, 0.65);
+}
+
+@media (max-width: 768px) {
+  .adminUsers {
+    padding: 2rem 1.5rem;
+  }
+  .adminUsers .adminUsersOverview {
+    padding: 1.5rem 1rem;
+  }
+  .adminUsers .adminUsersOverview .adminUsersTable {
+    min-width: 36rem;
+  }
+}
+.adminOrders {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 4rem;
+  width: 100%;
+  min-width: 0;
+}
+.adminOrders h1 {
+  font-family: "montserrat";
+  font-size: 2rem;
   font-weight: bold;
-  margin: 0;
-}/*# sourceMappingURL=style.css.map */
+}
+.adminOrders .adminOrdersOverview {
+  padding: 2rem;
+  border: 1px solid #0F0F12;
+  background-color: #FFFFFF;
+}
+.adminOrders .adminOrdersOverview .adminOrdersTableWrapper {
+  overflow-x: auto;
+}
+.adminOrders .adminOrdersOverview .adminOrdersTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "lato";
+}
+.adminOrders .adminOrdersOverview .adminOrdersTable th,
+.adminOrders .adminOrdersOverview .adminOrdersTable td {
+  padding: 1.25rem 1.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+.adminOrders .adminOrdersOverview .adminOrdersTable th {
+  border-bottom: 1px solid #0F0F12;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.adminOrders .adminOrdersOverview .adminOrdersTable td {
+  border-bottom: 1px solid rgba(15, 15, 18, 0.18);
+  font-size: 1rem;
+}
+.adminOrders .adminOrdersOverview .adminOrdersTable tbody tr:last-child td {
+  border-bottom: none;
+}
+.adminOrders .adminOrdersOverview .adminOrdersTable tbody tr:hover {
+  background-color: rgba(243, 227, 209, 0.45);
+}
+.adminOrders .adminOrdersOverview .adminOrdersTable .adminOrdersEmpty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: rgba(15, 15, 18, 0.65);
+}
+
+@media (max-width: 768px) {
+  .adminOrders {
+    padding: 2rem 1.5rem;
+  }
+  .adminOrders .adminOrdersOverview {
+    padding: 1.5rem 1rem;
+  }
+  .adminOrders .adminOrdersOverview .adminOrdersTable {
+    min-width: 50rem;
+  }
+}
