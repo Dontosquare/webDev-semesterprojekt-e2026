@@ -132,7 +132,7 @@ const adminLogin = async (req, res, next) => {
     !email.trim() ||
     !password
   ) {
-    return res.status(400).render("admin-login", {
+    return res.status(400).render("admin/admin-login", {
       loginError: "Indtast både e-mail og adgangskode.",
     });
   }
@@ -147,7 +147,7 @@ const adminLogin = async (req, res, next) => {
       await bcrypt.compare(password, user.hashedPassword);
 
     if (!passwordMatches || user?.Role?.name !== "Admin") {
-      return res.status(401).render("admin-login", {
+      return res.status(401).render("admin/admin-login", {
         loginError: "Forkert e-mail, adgangskode eller administratorrettigheder.",
       });
     }

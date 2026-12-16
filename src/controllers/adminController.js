@@ -15,19 +15,19 @@ const {
 const renderAdminDashboard = async (req, res, next) => {
     try {
         if (!req.session.userId) {
-            return res.render('admin-login');
+            return res.render('admin/admin-login');
         }
 
         const user = await User.findByPk(req.session.userId, {
             include: [{ model: Role }]
         });
         if (user?.Role?.name !== 'Admin') {
-            return res.status(403).render('admin-login', {
+            return res.status(403).render('admin/admin-login', {
                 loginError: 'Denne konto har ikke administratorrettigheder.'
             });
         }
 
-        return res.render('admin');
+        return res.render('admin/admin');
     } catch (error) {
         return next(error);
     }
@@ -49,7 +49,7 @@ const renderAdminProducts = async (req, res, next) => {
             Condition.findAll({ attributes: ['id', 'name'], order: [['id', 'ASC']], raw: true })
         ]);
 
-        return res.render('admin-products', {
+        return res.render('admin/admin-products', {
             products: products.map(product => {
                 const plainProduct = product.get({ plain: true });
                 return {
@@ -115,7 +115,7 @@ const renderAdminUsers = async (req, res, next) => {
             order: [['id', 'ASC']],
             raw: true
         });
-        return res.render('admin-users', {
+        return res.render('admin/admin-users', {
             users: users.map(user => ({
                 ...user,
                 fullName: `${user.firstName} ${user.lastName}`
@@ -145,7 +145,7 @@ const renderAdminOrders = async (req, res, next) => {
             order: [['createdAt', 'DESC']]
         });
 
-        return res.render('admin-orders', {
+        return res.render('admin/admin-orders', {
             orders: orders.map(order => {
                 const plainOrder = order.get({ plain: true });
                 const purchaseDate = plainOrder.timeOfPurchase
