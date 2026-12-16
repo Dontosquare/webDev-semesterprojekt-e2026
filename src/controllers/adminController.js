@@ -129,7 +129,7 @@ const renderAdminUsers = async (req, res, next) => {
 const renderAdminOrders = async (req, res, next) => {
     try {
         const orders = await Order.findAll({
-            attributes: ['id', 'invoiceNumber', 'timeOfPurchase'],
+            attributes: ['id', 'statusId', 'invoiceNumber', 'timeOfPurchase'],
             include: [
                 {
                     model: User,
@@ -144,7 +144,11 @@ const renderAdminOrders = async (req, res, next) => {
             ],
             order: [['createdAt', 'DESC']]
         });
-
+        const statuses = await Status.findAll({
+            attributes: ['id', 'statusType'],
+            order: [['id', 'ASC']],
+            raw: true
+        });
         return res.render('admin/admin-orders', {
             orders: orders.map(order => {
                 const plainOrder = order.get({ plain: true });
@@ -161,7 +165,11 @@ const renderAdminOrders = async (req, res, next) => {
                     purchaseDate,
                     customerName: customerName || 'Ukendt kunde',
                     customerEmail: plainOrder.User?.email || '—',
-                    status: plainOrder.Status?.statusType || 'Ukendt'
+                    statusOptions: statuses.map(status => ({
+                        id: status.id,
+                        statusType: status.statusType,
+                        selected: status.id === plainOrder.statusId
+                    }))
                 };
             })
         });

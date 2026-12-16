@@ -27,7 +27,13 @@
                                 <td>{{customerName}}</td>
                                 <td>{{customerEmail}}</td>
                                 <td>{{purchaseDate}}</td>
-                                <td>{{status}}</td>
+                                <td>
+                                    <select class="orderStatus" data-order-id="{{id}}">
+                                        {{#each statusOptions}}
+                                            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{statusType}}</option>
+                                        {{/each}}
+                                    </select>
+                                </td>
                             </tr>
                         {{else}}
                             <tr>
@@ -44,3 +50,5 @@
         </div>
     </div>
 </div>
+
+<script src="/js/admin-orders.js"></script>
