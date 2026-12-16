@@ -145,11 +145,13 @@ router.get('/admin/orders', requireAdminPage, async (req, res, next) => {
             include: [
                 {
                     model: User,
-                    attributes: ['firstName', 'lastName', 'email']
+                    attributes: ['firstName', 'lastName', 'email'],
+                    required: false
                 },
                 {
                     model: Status,
-                    attributes: ['statusType']
+                    attributes: ['statusType'],
+                    required: false
                 }
             ],
             order: [['createdAt', 'DESC']]
@@ -161,14 +163,17 @@ router.get('/admin/orders', requireAdminPage, async (req, res, next) => {
                 const purchaseDate = plainOrder.timeOfPurchase
                     ? new Date(plainOrder.timeOfPurchase).toLocaleDateString('da-DK')
                     : '';
+                const customerName = [plainOrder.User?.firstName, plainOrder.User?.lastName]
+                    .filter(Boolean)
+                    .join(' ');
 
                 return {
                     id: plainOrder.id,
                     invoiceNumber: plainOrder.invoiceNumber,
                     purchaseDate,
-                    customerName: `${plainOrder.User.firstName} ${plainOrder.User.lastName}`,
-                    customerEmail: plainOrder.User.email,
-                    status: plainOrder.Status.statusType
+                    customerName: customerName || 'Ukendt kunde',
+                    customerEmail: plainOrder.User?.email || '—',
+                    status: plainOrder.Status?.statusType || 'Ukendt'
                 };
             })
         });

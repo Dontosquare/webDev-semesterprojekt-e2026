@@ -2069,8 +2069,10 @@ hr {
   font-weight: bold;
 }
 .adminOrders .adminOrdersOverview {
-  padding: 2rem;
-  border: 1px solid #0F0F12;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  border: none;
   background-color: #FFFFFF;
 }
 .adminOrders .adminOrdersOverview .adminOrdersTableWrapper {
@@ -2079,7 +2081,7 @@ hr {
 .adminOrders .adminOrdersOverview .adminOrdersTable {
   width: 100%;
   border-collapse: collapse;
-  font-family: "lato";
+  font-family: "montserrat";
 }
 .adminOrders .adminOrdersOverview .adminOrdersTable th,
 .adminOrders .adminOrdersOverview .adminOrdersTable td {
@@ -2088,13 +2090,13 @@ hr {
   vertical-align: middle;
 }
 .adminOrders .adminOrdersOverview .adminOrdersTable th {
-  border-bottom: 1px solid #0F0F12;
-  font-size: 0.85rem;
+  border-bottom: 2px solid #0F0F12;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 .adminOrders .adminOrdersOverview .adminOrdersTable td {
   border-bottom: 1px solid rgba(15, 15, 18, 0.18);
-  font-size: 1rem;
+  font-size: 1.05rem;
 }
 .adminOrders .adminOrdersOverview .adminOrdersTable tbody tr:last-child td {
   border-bottom: none;
@@ -2116,6 +2118,8 @@ hr {
     padding: 1.5rem 1rem;
   }
   .adminOrders .adminOrdersOverview .adminOrdersTable {
-    min-width: 50rem;
+    min-width: 44rem;
   }
 }
+
+/*# sourceMappingURL=style.css.map */

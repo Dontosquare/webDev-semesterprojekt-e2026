@@ -17,8 +17,10 @@
     }
 
     .adminOrdersOverview{
-        padding: 2rem;
-        border: 1px solid $color-batman-black;
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem 2rem;
+        border: none;
         background-color: $color-ghost-white;
 
         .adminOrdersTableWrapper{
@@ -28,7 +30,7 @@
         .adminOrdersTable{
             width: 100%;
             border-collapse: collapse;
-            font-family: "lato";
+            font-family: "montserrat";
 
             th,
             td{
@@ -38,14 +40,14 @@
             }
 
             th{
-                border-bottom: 1px solid $color-batman-black;
-                font-size: 0.85rem;
+                border-bottom: 2px solid $color-batman-black;
+                font-size: 0.9rem;
                 font-weight: 700;
             }
 
             td{
                 border-bottom: 1px solid rgba($color-batman-black, 0.18);
-                font-size: 1rem;
+                font-size: 1.05rem;
             }
 
             tbody tr:last-child td{
@@ -73,7 +75,7 @@
             padding: 1.5rem 1rem;
 
             .adminOrdersTable{
-                min-width: 50rem;
+                min-width: 44rem;
             }
         }
     }
