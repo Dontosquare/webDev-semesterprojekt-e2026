@@ -1318,6 +1318,7 @@ hr {
   display: flex;
   flex-direction: row;
   gap: 2rem;
+  min-height: calc(100vh - 8rem);
 }
 .adminMain .burgerMenu {
   display: flex;
