@@ -39,6 +39,10 @@
                                         {{/each}}
                                     </select>
                                 </td>
+                                <td class="adminOrdersActions">
+                                    <button type="button" class="adminOrdersEdit" data-order-id="{{id}}">Rediger</button>
+                                    <button type="button" class="adminOrdersDelete" data-order-id="{{id}}">Slet</button>
+                                </td>
                             </tr>
                         {{else}}
                             <tr>
@@ -95,8 +99,6 @@
                 </form>
             </div>
         </div>
-
-        <script src="/js/admin-orders.js"></script>
         <div class="adminDashboardLogo">
             <img src="/images/gclogobeige.webp" alt="Gamecreators Logo">
         </div>
