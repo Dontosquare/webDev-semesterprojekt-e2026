@@ -6,6 +6,10 @@
             <h1>Brugere</h1>
         </div>
 
+        <div class="adminUsersButton">
+            <button type="button" id="openCreateUser">Tilføj bruger</button>
+        </div>
+
         <div class="adminUsersOverview">
             <div class="adminUsersTableWrapper">
                 <table class="adminUsersTable">
@@ -14,6 +18,7 @@
                             <th>Fulde navn</th>
                             <th>Email</th>
                             <th>Bruger-ID</th>
+                            <th>Handlinger</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -22,10 +27,14 @@
                                 <td>{{fullName}}</td>
                                 <td>{{email}}</td>
                                 <td>{{id}}</td>
+                                <td class="adminUsersActions">
+                                    <button type="button" class="adminUsersEdit" data-user-id="{{id}}">Rediger</button>
+                                    <button type="button" class="adminUsersDelete" data-user-id="{{id}}">Slet</button>
+                                </td>
                             </tr>
                         {{else}}
                             <tr>
-                                <td colspan="3" class="adminUsersEmpty">Ingen brugere fundet.</td>
+                                <td colspan="4" class="adminUsersEmpty">Ingen brugere fundet.</td>
                             </tr>
                         {{/each}}
                     </tbody>
@@ -33,6 +42,48 @@
             </div>
         </div>
 
+        <div class="adminCrudWizard" id="adminUserWizard" hidden>
+            <div class="adminCrudWizardDialog" role="dialog" aria-modal="true" aria-labelledby="adminUserWizardTitle">
+                <button type="button" class="adminCrudWizardClose" aria-label="Luk">&times;</button>
+                <div class="adminCrudWizardHeader">
+                    <p id="adminUserWizardStepLabel">Trin 1 af 2</p>
+                    <h2 id="adminUserWizardTitle">Opret bruger</h2>
+                </div>
+                <div class="adminCrudWizardProgress" aria-hidden="true">
+                    <span class="isActive" data-user-progress="1"></span>
+                    <span data-user-progress="2"></span>
+                </div>
+                <p class="adminCrudWizardError" id="adminUserWizardError" role="alert" hidden></p>
+                <form id="adminUserForm">
+                    <div class="adminCrudWizardStep" data-user-step="1">
+                        <label for="adminUserFirstName">Fornavn</label>
+                        <input id="adminUserFirstName" name="firstName" type="text" autocomplete="given-name" required>
+                        <label for="adminUserLastName">Efternavn</label>
+                        <input id="adminUserLastName" name="lastName" type="text" autocomplete="family-name" required>
+                        <label for="adminUserEmail">Email</label>
+                        <input id="adminUserEmail" name="email" type="email" autocomplete="email" required>
+                        <label for="adminUserPassword">Adgangskode</label>
+                        <input id="adminUserPassword" name="password" type="password" autocomplete="new-password" minlength="8">
+                        <p class="adminCrudWizardHint" id="adminUserPasswordHint">Mindst 8 tegn. Nye brugere oprettes med rollen User.</p>
+                    </div>
+                    <div class="adminCrudWizardStep" data-user-step="2" hidden>
+                        <label for="adminUserPhone">Telefon</label>
+                        <input id="adminUserPhone" name="phone" type="tel" autocomplete="tel" required>
+                        <label for="adminUserAddress">Adresse</label>
+                        <input id="adminUserAddress" name="address" type="text" autocomplete="street-address" required>
+                        <label for="adminUserPostalCode">Postnummer</label>
+                        <input id="adminUserPostalCode" name="postalCode" type="number" min="0" step="1" autocomplete="postal-code" required>
+                    </div>
+                    <div class="adminCrudWizardActions">
+                        <button type="button" class="adminCrudWizardBack" hidden>Tilbage</button>
+                        <button type="button" class="adminCrudWizardNext">Næste</button>
+                        <button type="submit" class="adminCrudWizardSubmit" hidden>Gem bruger</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="/js/admin-users.js"></script>
         <div class="adminDashboardLogo">
             <img src="/images/gclogobeige.webp" alt="Gamecreators Logo">
         </div>

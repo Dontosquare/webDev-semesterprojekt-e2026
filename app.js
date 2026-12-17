@@ -5,6 +5,7 @@ const { create } = require('express-handlebars');
 const express = require('express');
 const session = require('express-session');
 const { randomBytes } = require('node:crypto');
+const adminRoutes = require('./src/routes/adminRoutes');
 const pageRoutes = require('./src/routes/pages');
 const productPages = require("./src/routes/productRoutes")
 const authRoutes = require("./src/routes/auth")
@@ -55,6 +56,7 @@ app.set('view engine', '.hbs');
 // Angiver mappen med Handlebars-visninger
 app.set('views', 'src/views');
 
+app.use('/admin', adminRoutes);
 app.use('/', pageRoutes);
 
 app.use("/", productPages)
