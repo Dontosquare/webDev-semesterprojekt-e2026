@@ -293,27 +293,27 @@ const deleteAdminUser = async (req, res, next) => {
 
 const renderAdminOrders = async (req, res, next) => {
     try {
-        const [orders, users, statuses] = await Promise.all([
-            Order.findAll({
-                attributes: ['id', 'invoiceNumber', 'timeOfPurchase'],
-                include: [
-                    {
-                        model: User,
-                        attributes: ['firstName', 'lastName', 'email'],
-                        required: false
-                    },
-                    {
-                        model: Status,
-                        attributes: ['statusType'],
-                        required: false
-                    }
-                ],
-                order: [['createdAt', 'DESC']]
-            }),
-            User.findAll({ attributes: ['id', 'firstName', 'lastName', 'email'], order: [['id', 'ASC']], raw: true }),
-            Status.findAll({ attributes: ['id', 'statusType'], order: [['id', 'ASC']], raw: true })
-        ]);
-
+        const orders = await Order.findAll({
+            attributes: ['id', 'statusId', 'invoiceNumber', 'timeOfPurchase'],
+            include: [
+                {
+                    model: User,
+                    attributes: ['firstName', 'lastName', 'email'],
+                    required: false
+                },
+                {
+                    model: Status,
+                    attributes: ['statusType'],
+                    required: false
+                }
+            ],
+            order: [['createdAt', 'DESC']]
+        });
+        const statuses = await Status.findAll({
+            attributes: ['id', 'statusType'],
+            order: [['id', 'ASC']],
+            raw: true
+        });
         return res.render('admin/admin-orders', {
             users,
             statuses,
@@ -334,7 +334,11 @@ const renderAdminOrders = async (req, res, next) => {
                     userId: plainOrder.User?.id,
                     customerName: customerName || 'Ukendt kunde',
                     customerEmail: plainOrder.User?.email || '—',
-                    status: plainOrder.Status?.statusType || 'Ukendt'
+                    statusOptions: statuses.map(status => ({
+                        id: status.id,
+                        statusType: status.statusType,
+                        selected: status.id === plainOrder.statusId
+                    }))
                 };
             })
         });

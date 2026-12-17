@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 const wizard = document.getElementById("adminOrderWizard");
 const form = document.getElementById("adminOrderForm");
 const title = document.getElementById("adminOrderWizardTitle");
@@ -166,3 +167,19 @@ document.querySelector(".adminOrdersTable").addEventListener("click", async even
         }
     }
 });
+=======
+document.querySelectorAll(".orderStatus").forEach((select) => {
+    select.addEventListener("change", async () => {
+        const orderId = select.dataset.orderId
+        const statusId = Number(select.value)
+        const response = await fetch(`/orders/update/${orderId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ statusId })
+        })
+        if (!response.ok) {
+            alert("Status kunne ikke gemmes")
+        }
+    })
+})
+>>>>>>> 0cb07204795364599ddb9448e819ace5537ae9bf
