@@ -3,7 +3,7 @@ const express = require('express');
 
 // Importerer express routing modul
 const router = express.Router();
-const { requireAdminPage } = require('../middleware/authMiddleware');
+const { requireAdminPage, requireLoginPage } = require('../middleware/authMiddleware');
 const adminController = require('../controllers/adminController');
 
 
@@ -15,7 +15,7 @@ router.get('/contact', (req, res) => res.render('contact'));
 router.get('/admin', adminController.renderAdminDashboard);
 router.get('/basket', (req, res) => res.render('basket'));
 router.get('/checkout', (req, res) => res.render('checkout'));
-router.get('/profile', (req, res) => res.render('user/profile'));
+router.get('/profile', requireLoginPage, (req, res) => res.render('user/profile'));
 router.get('/order-confirmation', (req, res) => res.render('order-confirmation', { orderNumber: req.query.number }));
 router.get('/admin/products', requireAdminPage, adminController.renderAdminProducts);
 router.get('/admin/products/:id', requireAdminPage, adminController.getAdminProduct);
