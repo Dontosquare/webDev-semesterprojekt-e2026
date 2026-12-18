@@ -15,7 +15,7 @@ module.exports = {
       },
       stockId: {
         type: Sequelize.INTEGER,
-        allowNull: true,
+        allowNull: false,
         references: {
           model: "Stocks",
           key: "id"
