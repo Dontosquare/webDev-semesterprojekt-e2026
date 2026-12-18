@@ -44,4 +44,13 @@ const requireAdminPage = async (req, res, next) => {
     }
 }
 
-module.exports = { requireLogin, requireAdmin, requireAdminPage }
+const requireLoginPage = (req, res, next) => {
+    if (!req.session.userId) {
+        return res.redirect('/')
+    }
+    else {
+        next()
+    }
+}
+
+module.exports = { requireLogin, requireAdmin, requireAdminPage, requireLoginPage }

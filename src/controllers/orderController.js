@@ -168,7 +168,40 @@ const destroyOrder = async (req, res) => {
     }
 }
 
-module.exports = { getOrders, postOrders, getOrderById, updateOrder, destroyOrder }
+const getMyOrders = async (req, res, next) => {
+    try {
+        const orders = await Order.findAll({
+            where: { userId: req.session.userId },
+            include: [
+                { model: Status, attributes: ["statusType"] },
+                { model: OrderLine, include: [{ model: Product, attributes: ["name"] }] }
+            ],
+            order: [["createdAt", "DESC"]]
+        })
+        const myOrders = orders.map((order) => {
+            const plain = order.get({ plain: true })
+            const total = plain.OrderLines.reduce((sum, line) => sum + (Number(line.price) * line.quantity), 0)
+
+            return {
+                invoiceNumber: plain.invoiceNumber,
+                date: new Date(plain.timeOfPurchase).toLocaleDateString("da-DK"),
+                status: plain.Status.statusType,
+                total: total.toLocaleString("da-DK", { minimumFractionDigits: 2 }),
+                lines: plain.OrderLines.map((line) => ({
+                    name: line.Product.name,
+                    quantity: line.quantity
+                }))
+            }
+        })
+
+        res.render("user/orders", { orders: myOrders })
+    } catch (error) {
+        next(error)
+    }
+}
+
+
+module.exports = { getOrders, postOrders, getOrderById, updateOrder, destroyOrder, getMyOrders }
 
 
 

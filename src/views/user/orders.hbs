@@ -1,0 +1,28 @@
+{{> header}}
+<div class="account">
+    {{> sidebar}}
+    <main class="myOrders">
+        <h1>Mine ordrer</h1>
+
+        {{#each orders}}
+            <section class="myOrder">
+                <div class="myOrderTop">
+                    <h2>Ordre {{invoiceNumber}}</h2>
+                    <p>{{date}}</p>
+                    <p class="myOrderStatus">{{status}}</p>
+                </div>
+
+                <ul>
+                    {{#each lines}}
+                        <li>{{name}} x {{quantity}}</li>
+                    {{/each}}
+                </ul>
+
+                <p class="myOrderTotal">Total: {{total}} kr.</p>
+            </section>
+        {{else}}
+            <p>Du har ikke bestilt noget endnu.</p>
+        {{/each}}
+    </main>
+</div>
+{{> footer}}
