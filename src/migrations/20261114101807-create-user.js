@@ -19,11 +19,10 @@ module.exports = {
       },
       email: {
         allowNull: false,
-        unique: true,
         type: Sequelize.STRING
       },
       hashedPassword: {
-        allowNull: false,
+        allowNull: true,
         type: Sequelize.STRING
       },
       phone: {

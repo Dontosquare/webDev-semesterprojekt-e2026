@@ -1,4 +1,5 @@
 'use strict';
+
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up(queryInterface, Sequelize) {
@@ -11,6 +12,7 @@ module.exports = {
       },
       quantity: {
         allowNull: false,
+        defaultValue: 0,
         type: Sequelize.INTEGER
       },
        productId: {

@@ -10,9 +10,12 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       timeOfPurchase: {
+        allowNull: false,
         type: Sequelize.DATE
       },
       invoiceNumber: {
+        allowNull: true,
+        unique: true,
         type: Sequelize.INTEGER
       },
       userId: {
