@@ -21,6 +21,12 @@ module.exports = {
         references: { model: 'Users', key: 'id' },
         onUpdate: 'CASCADE',
       },
+      statusId: {
+        type: Sequelize.INTEGER,
+        allowNull: false,
+        references: { model: 'Statuses', key: 'id' },
+        onUpdate: 'CASCADE',
+      },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE

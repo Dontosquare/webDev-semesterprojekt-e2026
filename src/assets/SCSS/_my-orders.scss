@@ -1,0 +1,70 @@
+@use 'variables' as *;
+
+.myOrders {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 3rem;
+    max-width: 60rem;
+    font-family: $font-montserrat;
+
+    h1 {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    p {
+        max-width: none;
+    }
+}
+
+.myOrder {
+    padding: 1.5rem 2rem;
+    background-color: $color-ghost-white;
+    border: 1px solid $color-nintendo-red;
+    border-radius: 25px;
+    box-shadow: 0 6px 6px 0 rgba(0, 0, 0, 0.2);
+
+    ul {
+        margin: 1rem 0 1rem 1.5rem;
+    }
+
+    li {
+        margin-bottom: 0.25rem;
+    }
+}
+
+.myOrderTop {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    h2 {
+        flex: 1;
+        margin: 0;
+        padding: 0;
+        font-size: 1.4rem;
+        text-align: left;
+        -webkit-text-stroke: 0;
+    }
+
+    p {
+        margin: 0;
+    }
+}
+
+.myOrderStatus {
+    padding: 0.3rem 1.2rem;
+    background-color: $color-nintendo-red;
+    color: $color-macintosh-beige;
+    border-radius: 25px;
+    font-weight: 700;
+}
+
+.myOrderTotal {
+    text-align: right;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0;
+}

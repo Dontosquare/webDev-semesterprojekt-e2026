@@ -7,7 +7,7 @@
     "devStart": "nodemon app.js",
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "sass": "sass src/assets/SCSS/style.scss src/assets/css/style.css --watch"
+    "sass": "sass src/assets/SCSS/style.scss src/assets/SCSS/style.css --watch"
   },
   "author": "Joachim Pors Knudsen",
   "license": "ISC",
@@ -20,6 +20,8 @@
     "express": "^5.3.0",
     "express-handlebars": "^8.0.3",
     "express-session": "^1.19.0",
+    "handlebars": "^4.7.10",
+    "multer": "^2.5.0",
     "mysql2": "^3.24.6",
     "nodemailer": "^10.6.1",
     "scss": "^0.2.4",

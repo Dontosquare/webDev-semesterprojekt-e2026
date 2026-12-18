@@ -1,0 +1,108 @@
+{{> header}}
+<div class="adminMain">
+    {{> admin-burger}}
+    <div class="adminOrders">
+        <div class="adminOrdersHeader">
+            <h1>Ordrer</h1>
+        </div>
+
+        <div class="adminOrdersButton">
+            <button type="button" id="openCreateOrder">Tilføj ordre</button>
+        </div>
+
+        <div class="adminOrdersOverview">
+            <div class="adminOrdersTableWrapper">
+                <table class="adminOrdersTable">
+                    <thead>
+                        <tr>
+                            <th>Ordre-ID</th>
+                            <th>Fakturanummer</th>
+                            <th>Kunde</th>
+                            <th>Email</th>
+                            <th>Dato</th>
+                            <th>Status</th>
+                            <th>Handlinger</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#each orders}}
+                            <tr>
+                                <td>{{id}}</td>
+                                <td>{{invoiceNumber}}</td>
+                                <td>{{customerName}}</td>
+                                <td>{{customerEmail}}</td>
+                                <td>{{purchaseDate}}</td>
+                                <td>
+                                    <select class="orderStatus" data-order-id="{{id}}">
+                                        {{#each statusOptions}}
+                                            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{statusType}}</option>
+                                        {{/each}}
+                                    </select>
+                                </td>
+                                <td class="adminOrdersActions">
+                                    <button type="button" class="adminOrdersEdit" data-order-id="{{id}}">Rediger</button>
+                                    <button type="button" class="adminOrdersDelete" data-order-id="{{id}}">Slet</button>
+                                </td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td colspan="7" class="adminOrdersEmpty">Ingen ordrer fundet.</td>
+                            </tr>
+                        {{/each}}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="adminCrudWizard" id="adminOrderWizard" hidden>
+            <div class="adminCrudWizardDialog" role="dialog" aria-modal="true" aria-labelledby="adminOrderWizardTitle">
+                <button type="button" class="adminCrudWizardClose" aria-label="Luk">&times;</button>
+                <div class="adminCrudWizardHeader">
+                    <p id="adminOrderWizardStepLabel">Trin 1 af 2</p>
+                    <h2 id="adminOrderWizardTitle">Opret ordre</h2>
+                </div>
+                <div class="adminCrudWizardProgress" aria-hidden="true">
+                    <span class="isActive" data-order-progress="1"></span>
+                    <span data-order-progress="2"></span>
+                </div>
+                <p class="adminCrudWizardError" id="adminOrderWizardError" role="alert" hidden></p>
+                <form id="adminOrderForm">
+                    <div class="adminCrudWizardStep" data-order-step="1">
+                        <label for="adminOrderCustomer">Kunde</label>
+                        <select id="adminOrderCustomer" name="userId" required>
+                            <option value="">Vælg kunde</option>
+                            {{#each users}}
+                                <option value="{{id}}">{{firstName}} {{lastName}} ({{email}})</option>
+                            {{/each}}
+                        </select>
+                        <label for="adminOrderDate">Dato</label>
+                        <input id="adminOrderDate" name="timeOfPurchase" type="datetime-local" required>
+                    </div>
+                    <div class="adminCrudWizardStep" data-order-step="2" hidden>
+                        <label for="adminOrderInvoice">Fakturanummer</label>
+                        <input id="adminOrderInvoice" name="invoiceNumber" type="number" min="1" step="1">
+                        <p class="adminCrudWizardHint">Lad feltet stå tomt ved oprettelse for automatisk fakturanummer.</p>
+                        <label for="adminOrderStatus">Status</label>
+                        <select id="adminOrderStatus" name="statusId" required>
+                            <option value="">Vælg status</option>
+                            {{#each statuses}}
+                                <option value="{{id}}">{{statusType}}</option>
+                            {{/each}}
+                        </select>
+                        <p class="adminCrudWizardHint">Ordren oprettes eller redigeres uden ordrelinjer. Lagerbeholdningen ændres ikke.</p>
+                    </div>
+                    <div class="adminCrudWizardActions">
+                        <button type="button" class="adminCrudWizardBack" hidden>Tilbage</button>
+                        <button type="button" class="adminCrudWizardNext">Næste</button>
+                        <button type="submit" class="adminCrudWizardSubmit" hidden>Gem ordre</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="adminDashboardLogo">
+            <img src="/images/gclogobeige.webp" alt="Gamecreators Logo">
+        </div>
+    </div>
+</div>
+
+<script src="/js/admin-orders.js"></script>

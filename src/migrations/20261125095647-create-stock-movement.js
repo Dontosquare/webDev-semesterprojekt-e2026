@@ -10,6 +10,7 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       change: {
+        allowNull: false,
         type: Sequelize.INTEGER
       },
       stockId: {

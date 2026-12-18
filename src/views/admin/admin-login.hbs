@@ -1,0 +1,20 @@
+<main class="adminLogin">
+    <section class="adminLoginCard">
+        <img src="/images/gclogobeige.webp" alt="Gamecreators Logo">
+        <h1>Administratorlogin</h1>
+
+        {{#if loginError}}
+            <p class="adminLoginError" role="alert">{{loginError}}</p>
+        {{/if}}
+
+        <form action="/admin/login" method="POST">
+            <label for="adminEmail">E-mail</label>
+            <input id="adminEmail" type="email" name="email" autocomplete="username" required>
+
+            <label for="adminPassword">Adgangskode</label>
+            <input id="adminPassword" type="password" name="password" autocomplete="current-password" required>
+
+            <button type="submit">Log ind</button>
+        </form>
+    </section>
+</main>

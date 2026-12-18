@@ -1,0 +1,19 @@
+<h1>Tak for din ordre, {{firstName}}!</h1>
+<p>Ordrenummer: {{invoiceNumber}}</p>
+
+<table>
+    <tr>
+        <th>Produkt</th>
+        <th>Antal</th>
+        <th>Pris</th>
+    </tr>
+    {{#each lines}}
+    <tr>
+        <td>{{name}}</td>
+        <td>{{quantity}}</td>
+        <td>{{price}} kr.</td>
+    </tr>
+    {{/each}}
+</table>
+
+<p><strong>Total: {{total}} kr.</strong></p>

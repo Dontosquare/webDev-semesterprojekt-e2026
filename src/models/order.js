@@ -11,11 +11,14 @@ module.exports = (sequelize, DataTypes) => {
      */
     static associate(models) {
       Order.belongsTo(models.User, { foreignKey: "userId" });
+      Order.belongsTo(models.Status, { foreignKey: "statusId" });
+      Order.hasMany(models.OrderLine, { foreignKey: "orderId" });
     }
   }
   Order.init({
     timeOfPurchase: DataTypes.DATE,
-    invoiceNumber: DataTypes.INTEGER
+    invoiceNumber: DataTypes.INTEGER,
+    userId: DataTypes.INTEGER
   }, {
     sequelize,
     modelName: 'Order',

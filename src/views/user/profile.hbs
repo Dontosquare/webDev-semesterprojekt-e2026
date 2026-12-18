@@ -1,0 +1,250 @@
+{{> header}}
+<style>
+    .profile-page.account {
+        align-items: flex-start;
+        gap: 0;
+        min-height: 70vh;
+    }
+
+    div.account.profile-page > nav.sidebar {
+        align-self: stretch;
+        gap: 2rem !important;
+        row-gap: 2rem !important;
+        min-width: 18rem;
+        padding: 5rem;
+    }
+
+    .profile-page .sidebar-link {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .profile-content {
+        width: min(100%, 75rem);
+        margin: 0 auto;
+        padding: 4rem 3rem 5rem;
+    }
+
+    .profile-heading {
+        margin-bottom: 2.5rem;
+    }
+
+    .profile-heading h1 {
+        color: #0F0F12;
+        font-family: "montserrat", sans-serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 0.75rem;
+    }
+
+    .profile-heading p {
+        max-width: 52rem;
+        color: #0F0F12;
+        font-family: "montserrat", sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.65;
+    }
+
+    .profile-card {
+        background-color: #FFFFFF;
+        border: 1px solid rgba(15, 15, 18, 0.12);
+        border-radius: 1.5rem;
+        box-shadow: 0 0.35rem 1.25rem rgba(15, 15, 18, 0.08);
+        padding: 2.25rem;
+    }
+
+    .profile-card + .profile-card {
+        margin-top: 2rem;
+    }
+
+    .profile-card h2 {
+        color: #0F0F12;
+        font-family: "montserrat", sans-serif;
+        font-size: 1.65rem;
+        margin: 0 0 1.75rem;
+        padding: 0;
+        text-align: left;
+        -webkit-text-stroke: 0;
+    }
+
+    .profile-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1.5rem;
+    }
+
+    .profile-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .profile-field--wide {
+        grid-column: 1 / -1;
+    }
+
+    .profile-field label {
+        color: #0F0F12;
+        font-family: "montserrat", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .profile-field input {
+        width: 100%;
+        border: 1px solid rgba(15, 15, 18, 0.18);
+        border-radius: 1.5rem;
+        background-color: #F3E3D1;
+        padding: 0.85rem 1.2rem;
+        color: #0F0F12;
+        font-family: "montserrat", sans-serif;
+        font-size: 1.05rem;
+    }
+
+    .profile-field input:focus {
+        outline: 2px solid #8C2C2B;
+        outline-offset: 2px;
+    }
+
+    .profile-actions {
+        display: flex;
+        justify-content: flex-end;
+        grid-column: 1 / -1;
+        margin-top: 0.5rem;
+    }
+
+    .profile-button {
+        border: none;
+        border-radius: 1.5rem;
+        background-color: #8C2C2B;
+        padding: 0.8rem 2rem;
+        color: #F3E3D1;
+        font-family: "montserrat", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .profile-button:hover,
+    .profile-button:focus-visible {
+        background-color: #0F0F12;
+    }
+
+    .profile-password-note {
+        max-width: 48rem;
+        margin: -0.75rem 0 1.75rem;
+        color: #0F0F12;
+        font-family: "montserrat", sans-serif;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+        .profile-page.account {
+            flex-direction: column;
+        }
+
+        .profile-page .sidebar {
+            align-self: auto;
+            width: 100%;
+            min-width: 0;
+            padding: 1.5rem 2rem;
+        }
+
+        .profile-content {
+            padding: 2.5rem 1.5rem 4rem;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .profile-card {
+            padding: 1.5rem;
+        }
+
+        .profile-form {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-field--wide,
+        .profile-actions {
+            grid-column: 1;
+        }
+
+        .profile-button {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="account profile-page">
+    {{> sidebar}}
+    <main class="profile-content">
+        <div class="profile-heading">
+            <h1>Min profil</h1>
+            <p>Her kan du administrere dine personlige oplysninger og ændre din adgangskode.</p>
+        </div>
+
+        <section class="profile-card" aria-labelledby="personal-information-heading">
+            <h2 id="personal-information-heading">Personlige oplysninger</h2>
+            <form class="profile-form" action="/profile" method="POST">
+                <div class="profile-field">
+                    <label for="profile-first-name">Fornavn</label>
+                    <input id="profile-first-name" name="firstName" type="text" autocomplete="given-name" value="{{user.firstName}}" required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="profile-last-name">Efternavn</label>
+                    <input id="profile-last-name" name="lastName" type="text" autocomplete="family-name" value="{{user.lastName}}" required>
+                </div>
+
+                <div class="profile-field profile-field--wide">
+                    <label for="profile-email">E-mail</label>
+                    <input id="profile-email" name="email" type="email" autocomplete="email" value="{{user.email}}" required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="profile-phone">Telefon</label>
+                    <input id="profile-phone" name="phone" type="tel" autocomplete="tel" value="{{user.phone}}" required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="profile-postal-code">Postnummer</label>
+                    <input id="profile-postal-code" name="postalCode" type="number" min="0" step="1" autocomplete="postal-code" value="{{user.postalCode}}" required>
+                </div>
+
+                <div class="profile-field profile-field--wide">
+                    <label for="profile-address">Adresse</label>
+                    <input id="profile-address" name="address" type="text" autocomplete="street-address" value="{{user.address}}" required>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="profile-button" type="submit">Gem oplysninger</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="profile-card" aria-labelledby="password-heading">
+            <h2 id="password-heading">Skift adgangskode</h2>
+            <p class="profile-password-note">Indtast din nuværende adgangskode og vælg derefter en ny adgangskode.</p>
+            <form class="profile-form" action="/profile/password" method="POST">
+                <div class="profile-field profile-field--wide">
+                    <label for="current-password">Nuværende adgangskode</label>
+                    <input id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="new-password">Ny adgangskode</label>
+                    <input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <div class="profile-field">
+                    <label for="confirm-password">Gentag ny adgangskode</label>
+                    <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="profile-button" type="submit">Skift adgangskode</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+{{> footer}}

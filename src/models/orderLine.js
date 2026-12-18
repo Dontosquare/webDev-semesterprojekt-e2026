@@ -10,11 +10,13 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      OrderLine.belongsTo(models.Order, { foreignKey: "orderId" });
+      OrderLine.belongsTo(models.Product, { foreignKey: "productId" });
     }
   }
   OrderLine.init({
-    quantity: DataTypes.INTEGER
+    quantity: DataTypes.INTEGER,
+    price: DataTypes.DECIMAL(10, 2)
   }, {
     sequelize,
     modelName: 'OrderLine',

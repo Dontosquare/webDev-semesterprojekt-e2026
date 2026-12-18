@@ -1,124 +1,144 @@
-<body>
-  {{> header}}
-  <main>
-    <div class="home__herosection__container">
+{{> header}}
+<main>
+  <div class="home__slider">
+    <section class="home__herosection__container">
       <p class="home__herosection__news">Nyhed!</p>
-      <div class="home__herosection__content">
-      <img class="home__herosection__image" src="/images/ps3.webp" alt="Playstation 3">
-      <div class="home__herosection__text">
-        <h2 class="home__herosection__title">Playstation 3, Sonys titan</h2>
-        <p class="home__herosection__description">PlayStation 3 er konsollen, der gav os HD-spil og online multiplayer i stuen.
-          Med blockbusters som Uncharted, The Last of Us og God of War III er den stadig en favorit blandt både samlere og nye spillere,
-          der vil opleve en af de bedste spilgenerationer nogensinde.
-          Hver konsol hos os er gennemtestet, så den er klar til mange timers underholdning.</p>
-        <div class="home__herosection__buttons">
-          <a href="#" class="home__herosection__btn home__herosection__btn--primary">Læs mere</a>
-          <a href="#" class="home__herosection__btn home__herosection__btn--secondary">Køb nu</a>
+      <div class="home__slides">
+
+        <div class="home__herosection__content home__slide home__slide--active">
+          <img class="home__herosection__image home__herosection__image--product" src="/images/ps3.webp" alt="Playstation 3">
+          <div class="home__herosection__text">
+            <h2 class="home__herosection__title">Playstation 3, Sonys titan</h2>
+            <p class="home__herosection__description">PlayStation 3 er konsollen, der gav os HD-spil og online multiplayer i stuen. Med blockbusters som Uncharted, The Last of Us og God of War III er den stadig en favorit blandt både samlere og nye spillere, der vil opleve en af de bedste spilgenerationer nogensinde. Hver konsol hos os er gennemtestet, så den er klar til mange timers underholdning.</p>
+            <div class="home__herosection__buttons">
+              <a href="/products" class="home__herosection__btn home__herosection__btn--primary">Læs mere</a>
+              <a href="/products" class="home__herosection__btn home__herosection__btn--secondary">Køb nu</a>
+            </div>
+          </div>
         </div>
+
+        <div class="home__herosection__content home__slide">
+          <img class="home__herosection__image home__herosection__image--product" src="/images/products/product_7.webp" alt="Sega Dreamcast">
+          <div class="home__herosection__text">
+            <h2 class="home__herosection__title">Sega Dreamcast, forud for sin tid</h2>
+            <p class="home__herosection__description">Dreamcast blev Segas sidste konsol, men sikke en afsked. Den havde indbygget modem til onlinespil, længe før det blev normalt, og et hukommelseskort med sin egen lille skærm i controlleren. Med klassikere som Sonic Adventure, Crazy Taxi, Jet Set Radio og Shenmue har den stadig en trofast fanskare. Hver konsol hos os er gennemtestet og klar til at spille.</p>
+            <div class="home__herosection__buttons">
+              <a href="/products/7" class="home__herosection__btn home__herosection__btn--primary">Læs mere</a>
+              <a href="/products/7" class="home__herosection__btn home__herosection__btn--secondary">Køb nu</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="home__herosection__content home__slide">
+          <img class="home__herosection__image home__herosection__image--product" src="/images/products/product_5.webp" alt="Game Boy Color">
+          <div class="home__herosection__text">
+            <h2 class="home__herosection__title">Game Boy Color, farver i lommen</h2>
+            <p class="home__herosection__description">Game Boy Color gav den klassiske håndholdte farver på skærmen i 1998, og den kan stadig spille de gamle Game Boy-spil. To AA-batterier rækker til mange timer med Pokémon Gold og Silver, The Legend of Zelda: Link's Awakening DX eller Super Mario Bros. Deluxe. Perfekt til sofaen, bagsædet og alle steder derimellem.</p>
+            <div class="home__herosection__buttons">
+              <a href="/products/5" class="home__herosection__btn home__herosection__btn--primary">Læs mere</a>
+              <a href="/products/5" class="home__herosection__btn home__herosection__btn--secondary">Køb nu</a>
+            </div>
+          </div>
+        </div>
+
       </div>
+    </section>
+
+    <div class="home__dots">
+      <button type="button" class="home__dot home__dot--active" aria-label="Vis slide 1"></button>
+      <button type="button" class="home__dot" aria-label="Vis slide 2"></button>
+      <button type="button" class="home__dot" aria-label="Vis slide 3"></button>
+    </div>
+  </div>
+
+  <h2 class="home__section__title">Populært lige nu</h2>
+  <section class="home__popular">
+    <article class="product-card">
+      <img src="/images/products/product_3.webp" alt="Nintendo 64">
+      <h3>Nintendo 64</h3>
+      <div class="price-row">
+        <span class="price">1099,95 DKK</span>
+        <a href="/products/3" class="btn">Se mere</a>
       </div>
-    </div>
+      <p class="stock"><span class="stock-dot"></span>På lager</p>
+    </article>
 
-    <div class="home__popular">
-      <h2>populært lige nu</h2>
-      <article class="product-card">
-        <img src="n64.png" alt="Nintendo 64 konsol med controller">
+    <article class="product-card">
+      <img src="/images/products/product_9.webp" alt="Sony PlayStation 2">
+      <h3>Sony PlayStation 2</h3>
+      <div class="price-row">
+        <span class="price">699,95 DKK</span>
+        <a href="/products/9" class="btn">Se mere</a>
+      </div>
+      <p class="stock"><span class="stock-dot"></span>På lager</p>
+    </article>
 
-        <h3>Nintendo 64 - God stand<br>2 controllers inkl.</h3>
+    <article class="product-card">
+      <img src="/images/products/product_10.webp" alt="Super Mario World">
+      <h3>Super Mario World</h3>
+      <div class="price-row">
+        <span class="price">349,95 DKK</span>
+        <a href="/products/10" class="btn">Se mere</a>
+      </div>
+      <p class="stock"><span class="stock-dot"></span>På lager</p>
+    </article>
 
-        <div class="price-row">
-          <span class="price">950.- DKK</span>
-          <a href="#" class="btn">Se mere</a>
-        </div>
+    <article class="product-card">
+      <img src="/images/products/product_12.webp" alt="Sonic the Hedgehog">
+      <h3>Sonic the Hedgehog</h3>
+      <div class="price-row">
+        <span class="price">249,95 DKK</span>
+        <a href="/products/12" class="btn">Se mere</a>
+      </div>
+      <p class="stock"><span class="stock-dot"></span>På lager</p>
+    </article>
+  </section>
 
-        <p class="stock">
-          <span class="stock-dot"></span>
-          På lager 10+
-        </p>
-      </article>
-      <article class="product-card">
-        <img src="n64.png" alt="Nintendo 64 konsol med controller">
-
-        <h3>Nintendo 64 - God stand<br>2 controllers inkl.</h3>
-
-        <div class="price-row">
-          <span class="price">950.- DKK</span>
-          <a href="#" class="btn">Se mere</a>
-        </div>
-
-        <p class="stock">
-          <span class="stock-dot"></span>
-          På lager 10+
-        </p>
-      </article>
-      <article class="product-card">
-        <img src="n64.png" alt="Nintendo 64 konsol med controller">
-
-        <h3>Nintendo 64 - God stand<br>2 controllers inkl.</h3>
-
-        <div class="price-row">
-          <span class="price">950.- DKK</span>
-          <a href="#" class="btn">Se mere</a>
-        </div>
-
-        <p class="stock">
-          <span class="stock-dot"></span>
-          På lager 10+
-        </p>
-      </article>
-    </div>
-
-    <div>
-      <section class="categories">
-    <a href="#" class="category">
-      <img src="konsoller.jpg" alt="Retro konsoller på et tv-bord">
+  <section class="categories">
+    <a href="/products" class="category">
+      <img src="/images/konsoller.webp" alt="Retro konsoller på et tv-bord">
       <h2>Konsoller</h2>
     </a>
-
-    <a href="#" class="category">
-      <img src="hdmi.jpg" alt="HDMI-kabler">
+    <a href="/products" class="category">
+      <img src="/images/diverse.webp" alt="HDMI-kabler">
       <h2>Diverse</h2>
     </a>
-
-    <a href="#" class="category">
-      <img src="merch.jpg" alt="Gamer t-shirt">
+    <a href="/products" class="category">
+      <img src="/images/merch.webp" alt="Gamer t-shirt">
       <h2>Merch</h2>
     </a>
-
-    <a href="#" class="category">
-      <img src="spil.jpg" alt="Hylde fyldt med spil">
+    <a href="/products" class="category">
+      <img src="/images/spil.webp" alt="Hylde fyldt med spil">
       <h2>Spil</h2>
     </a>
-      </section>
-    </div>
+  </section>
 
-    <div>
-      <section class="reviews">
-        <article class="review">
-          <h3>Frank</h3>
-            <p>Hurtig levering og i god stand! Det er mit nye foretrukne sted at købe retro</p>
-          <div class="stars-box">
-            <span class="stars" style="--rating: 5" role="img" aria-label="5 ud af 5 stjerner">★★★★★</span>
-          </div>
-        </article>
+  <h2 class="home__section__title">Anmeldelser</h2>
+  <section class="reviews">
+    <article class="review">
+      <h3>Frank</h3>
+      <p>Hurtig levering og i god stand! Det er mit nye foretrukne sted at købe retro</p>
+      <div class="stars-box">
+        <span class="stars" style="--rating: 5" role="img" aria-label="5 ud af 5 stjerner">★★★★★</span>
+      </div>
+    </article>
 
-      <article class="review">
-        <h3>Mikkel</h3>
-        <p>Havde et problem med min konsol efter nogle uger, heldigvis har de god garanti og hurtig service</p>
-        <div class="stars-box">
-          <span class="stars" style="--rating: 5" role="img" aria-label="5 ud af 5 stjerner">★★★★★</span>
-        </div>
-      </article>
+    <article class="review">
+      <h3>Mikkel</h3>
+      <p>Havde et problem med min konsol efter nogle uger, heldigvis har de god garanti og hurtig service</p>
+      <div class="stars-box">
+        <span class="stars" style="--rating: 5" role="img" aria-label="5 ud af 5 stjerner">★★★★★</span>
+      </div>
+    </article>
 
-      <article class="review">
-          <h3>Marc</h3>
-          <p>Jeg savner lidt noget mere Batman relateret, men ellers er det en fed webshop!</p>
-          <div class="stars-box">
-            <span class="stars" style="--rating: 4.5" role="img" aria-label="4,5 ud af 5 stjerner">★★★★★</span>
-          </div>
-      </article>
-      </section>
-    </div>
-  </main>
-  {{> footer}}
-</body>
+    <article class="review">
+      <h3>Marc</h3>
+      <p>Jeg savner lidt noget mere Batman relateret, men ellers er det en fed webshop!</p>
+      <div class="stars-box">
+        <span class="stars" style="--rating: 4.5" role="img" aria-label="4,5 ud af 5 stjerner">★★★★★</span>
+      </div>
+    </article>
+  </section>
+</main>
+<script src="/js/slider.js"></script>
+{{> footer}}

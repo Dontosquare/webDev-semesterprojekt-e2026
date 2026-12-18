@@ -10,6 +10,7 @@ module.exports = {
         type: Sequelize.INTEGER
       },
       imagePath: {
+        allowNull: false,
         type: Sequelize.STRING
       },
       productId: {
@@ -20,7 +21,7 @@ module.exports = {
           key: "id"
         },
         onUpdate: "CASCADE",
-        onDelete: "SET NULL"
+        onDelete: "CASCADE"
       },
       createdAt: {
         allowNull: false,

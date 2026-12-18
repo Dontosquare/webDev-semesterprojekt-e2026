@@ -1,28 +1,14 @@
-const bcrypt = require("bcrypt");
-const { User, Role } = require("../models/");
+const { User, Role, Product, Order } = require("../models");
 
-const register = async (req, res) => {
-  try {
-    const { email, password } = req.body;
+router.get('/profile', requireLogin, getProfile)
 
-    const exisitingUser = await User.findOne({ where: { email } });
-    if (exisitingUser) {
-      // Ændre så den render rigtig side
-      return res.status(409).render("home", { error: "Email er allerede i brug", email })
+const getProfile = async (req, res, next) => {
+    try {
+        const user = await User.findByPk(req.session.userId, {
+            attributes: ["firstName", "lastName", "email", "phone", "address", "postalCode"]
+        })
+        res.render("profile", { user: user.get({ plain: true }) })
+    } catch (error) {
+        next(error)
     }
-
-    const saltRounds = 10;
-    const hashedPassword = await bcrypt.hash(password, saltRounds)
-
-    const role = await Role.findOne({ where: { name: "User" } })
-
-    await User.create({ email, hashedPassword: hashedPassword, adress, username, postcode, city, phone, roleId: role.id })
-    // Også ændre på redirect her
-    res.redirect("/")
-
-  } catch (error) {
-    res.status(500).json({ error: error.message })
-  }
 }
-
-module.exports = { register }
