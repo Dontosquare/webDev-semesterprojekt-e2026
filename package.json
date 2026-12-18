@@ -7,7 +7,7 @@
     "devStart": "nodemon app.js",
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "sass": "sass src/assets/SCSS/style.scss src/assets/css/style.css --watch"
+    "sass": "sass src/assets/SCSS/style.scss src/assets/SCSS/style.css --watch"
   },
   "author": "Joachim Pors Knudsen",
   "license": "ISC",

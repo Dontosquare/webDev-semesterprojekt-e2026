@@ -14,6 +14,10 @@ const contactRoutes = require("./src/routes/contact")
 
 const app = express();
 
+// Bag en proxy (nginx) ser Express kun http, så vi stoler på proxyens x-forwarded-proto
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
 
 const sessionSecret = process.env.SESSION_SECRET ||
   (process.env.NODE_ENV === 'production' ? null : randomBytes(32).toString('hex'));
