@@ -420,7 +420,7 @@ CREATE TABLE `Users` (
 
 LOCK TABLES `Users` WRITE;
 /*!40000 ALTER TABLE `Users` DISABLE KEYS */;
-INSERT INTO `Users` VALUES (1,'Anna','Admin','admin@test.dk','$2b$10$/4GpSVsr8ls6n4sSjUHTAeaj111rR81DDXUij0qatpp0CYHwKNbJy','12345678','Nørregade 1',1165,1,'2026-12-18 13:49:29','2026-12-18 13:49:29'),(2,'Mads','Hansen','mads@test.dk','$2b$10$/4GpSVsr8ls6n4sSjUHTAeaj111rR81DDXUij0qatpp0CYHwKNbJy','23456789','Vestergade 12',8000,2,'2026-12-18 13:49:29','2026-12-18 13:49:29'),(3,'Sofie','Jensen','sofie@test.dk','$2b$10$/4GpSVsr8ls6n4sSjUHTAeaj111rR81DDXUij0qatpp0CYHwKNbJy','34567890','Algade 5',5000,2,'2026-12-18 13:49:29','2026-12-18 13:49:29'),(4,'Jonas','Nielsen','jonas@test.dk','$2b$10$/4GpSVsr8ls6n4sSjUHTAeaj111rR81DDXUij0qatpp0CYHwKNbJy','45678901','Strandvejen 20',9000,2,'2026-12-18 13:49:29','2026-12-18 13:49:29'),(5,'Emma','Pedersen','emma@test.dk','$2b$10$/4GpSVsr8ls6n4sSjUHTAeaj111rR81DDXUij0qatpp0CYHwKNbJy','56789012','Havnegade 8',6700,2,'2026-12-18 13:49:29','2026-12-18 13:49:29'),(6,'New','Admin','new-admin@test.dk','$2b$10$1OZhNm/e.OQF4TOpOjEWS.bJz5oy7PTTyKIIeoEW4N/D5DC06s.Nm','12345678','Admin Address',1165,1,'2026-12-18 13:49:30','2026-12-18 13:49:30');
+INSERT INTO `Users` VALUES (1,'Anna','Admin','admin@test.dk','$2b$12$.p08a1K3rr24uCv4gi9bBOEggMu.MMLVrlk1NNbbyYLf6c8GPC4Ny','12345678','Nørregade 1',1165,1,'2026-12-18 13:49:29','2026-12-18 15:04:17'),(2,'Mads','Hansen','mads@test.dk','$2b$12$T0Hb8e1icBsuulnc9NWzr.K7ps0eN1TOZOozf0aSiecZZmONmSyF.','23456789','Vestergade 12',8000,2,'2026-12-18 13:49:29','2026-12-18 15:04:17'),(3,'Sofie','Jensen','sofie@test.dk','$2b$12$T0Hb8e1icBsuulnc9NWzr.K7ps0eN1TOZOozf0aSiecZZmONmSyF.','34567890','Algade 5',5000,2,'2026-12-18 13:49:29','2026-12-18 15:04:17'),(4,'Jonas','Nielsen','jonas@test.dk','$2b$12$T0Hb8e1icBsuulnc9NWzr.K7ps0eN1TOZOozf0aSiecZZmONmSyF.','45678901','Strandvejen 20',9000,2,'2026-12-18 13:49:29','2026-12-18 15:04:17'),(5,'Emma','Pedersen','emma@test.dk','$2b$12$T0Hb8e1icBsuulnc9NWzr.K7ps0eN1TOZOozf0aSiecZZmONmSyF.','56789012','Havnegade 8',6700,2,'2026-12-18 13:49:29','2026-12-18 15:04:17'),(6,'New','Admin','new-admin@test.dk','$2b$12$.p08a1K3rr24uCv4gi9bBOEggMu.MMLVrlk1NNbbyYLf6c8GPC4Ny','12345678','Admin Address',1165,1,'2026-12-18 13:49:30','2026-12-18 15:04:17');
 /*!40000 ALTER TABLE `Users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -433,4 +433,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-18 14:49:21
+-- Dump completed on 2026-12-18 15:04:22
