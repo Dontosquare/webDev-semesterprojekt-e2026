@@ -83,3 +83,24 @@ p {
 .footer__nav--link:hover {
   text-decoration: underline;
 }
+
+.footer__social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+
+  a {
+    display: inline-flex;
+  }
+
+  img {
+    width: 1.75rem;
+    height: 1.75rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  a:hover img {
+    transform: scale(1.15);
+    opacity: 0.8;
+  }
+}
