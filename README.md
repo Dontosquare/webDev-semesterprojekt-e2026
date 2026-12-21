@@ -1,6 +1,6 @@
-# GameCreators ApS – Produkthjemmeside & Salgsplatform
+# GameCreators ApS – Retro-konsolwebshop
 
-Webshop og marketingplatform for GameCreators ApS' håndholdte spillekonsoller. Kunder kan oprette en konto, gennemse produktet, lægge en konsol i kurv og gennemføre en bestilling uden betaling. Administratoren styrer produkter, ordrer og brugere i et admin-panel.
+Webshop for GameCreators ApS, der sælger brugte retro-spillekonsoller, spil og tilbehør. Kunder kan bladre i sortimentet, lægge varer i kurven og bestille uden betaling, både som gæst og som oprettet bruger. En administrator styrer produkter, lager, ordrer og brugere i et admin-panel.
 
 Projektet er udviklet som semesterprojekt i Webdev E2026 og er en fiktiv case.
 
@@ -8,119 +8,126 @@ Projektet er udviklet som semesterprojekt i Webdev E2026 og er en fiktiv case.
 
 | | |
 | --- | --- |
-| Live demo | `SOON` |
-| GitHub-repository | `https://github.com/Dontosquare/webDev-semesterprojekt-e2026` |
-| Rapport | `SOON` |
+| Live demo | http://91.99.232.110 |
+| GitHub-repository | https://github.com/Dontosquare/webDev-semesterprojekt-e2026 |
+| Rapport | Afleveret som PDF sammen med projektet |
 
-## Gruppemedlemmer
+## Gruppen
 
-- `Joachim Pors Knudsen`
-- `Lucas Mejer Mortensen`
-- `Frederik Cao`
-- `Anders Bakdal`
-- `Tom Christensen`
+| Navn | GitHub |
+| --- | --- |
+| Joachim Pors Knudsen | [Dontosquare](https://github.com/Dontosquare) |
+| Lucas Mejer Mortensen | [LucasMejer](https://github.com/LucasMejer) |
+| Anders Bakdal | [AndersBakdal](https://github.com/anders-bakdal) |
 
-## Testlogins til censor og eksaminator
+Joachim har været projektkoordinator, Anders har haft hovedansvaret for backend og database, og Lucas har haft hovedansvaret for research og frontend. Alle tre har arbejdet på tværs af projektet.
 
-| Rolle | E-mail | Adgangskode |
+## Testlogins
+
+Testkontiene findes i databaseeksporten (`database/gamecreators.sql`) og på live-serveren:
+
+| Rolle | E-mail | Hvor |
 | --- | --- | --- |
-| Admin | `[INDSÆT]` | `[INDSÆT]` |
-| Kunde | `[INDSÆT]` | `[INDSÆT]` |
+| Admin | `admin@test.dk` | `/admin` |
+| Kunde | `mads@test.dk` | Almindeligt login |
 
-Disse konti findes i seed-data og databaseeksporten. Brug kun testdata; ingen rigtige personoplysninger indgår i projektet.
+Adgangskoderne står ikke her, fordi repoet er offentligt. De er afleveret sammen med rapporten.
 
 ## Funktioner
 
-**Kunde**
-- Opret konto og log ind
-- Forside med hero-sektion, produktfremhævning og call-to-action
-- Produktside med tekniske specifikationer, billeder og spil
-- "Om produktet"-sektion med den tekniske baggrund forklaret tilgængeligt
-- Kurv og bestilling uden betaling
-- Ordrebekræftelse på e-mail med unikt ordrenummer og resumé
-- Oversigt over egne ordrer og kontostatus
+**Kunde og gæst**
+- Forside med slider, populære produkter, kategorier og anmeldelser
+- Produktoversigt med sideinddeling (12 produkter pr. side), søgning og produktside med billeder, pris, stand og specifikationer
+- Kurv, der gemmes i browseren (`localStorage`)
+- Bestilling uden betaling, som gæst (der oprettes en bruger med rollen Guest) eller som logget ind bruger
+- Lagerkontrol og lagerreduktion ved bestilling, i én databasetransaktion
+- Ordrebekræftelse på e-mail med ordrenummer og resumé
+- Registrering, login og logout
+- "Mine ordrer" på `/profile/orders`
+- Kontaktformular, der sender en e-mail til butikken
 
-**Admin**
-- Overblik over indkomne ordrer og opdatering af ordrestatus (modtaget, behandles, afsendt)
-- CRUD på produkter: navn, beskrivelse, pris, billeder og lagerantal
-- CRUD på brugere
+**Admin** (på `/admin`)
+- Eget login, adskilt fra kundelogin
+- Produkter: trinvis oprettelse og redigering, billedupload og lagerantal
+- Ordrer: oversigt, oprettelse, redigering, sletning og statusændring direkte i listen (afventer, betalt, afsendt, annulleret)
+- Brugere: oversigt, oprettelse, redigering (inkl. ny adgangskode) og sletning
+- Alle admin-ruter er beskyttet af rollekontrol
 
-**Ikke-funktionelt**
-- Adgangskoder gemmes hashed med bcrypt
-- Responsivt design til mobil og desktop
-- Optimeret billedupload (resize, WebP og flere størrelser)
+**Sikkerhed**
+- Adgangskoder hashes med bcrypt og gemmes aldrig i klartekst
+- Roller (Admin, User, Guest) og middleware, der beskytter admin og kundesider
+- Separate loginportaler til kunder og administratorer
+- Hemmeligheder ligger i `.env`, som ikke er i Git
+- Parametriserede queries via Sequelize
+- Honeypot-felt og validering på kontaktformularen
 
 ## Teknisk stack
 
 | Område | Valg |
 | --- | --- |
-| Backend | Node.js med Express, MVC-arkitektur |
-| Template engine | Handlebars (express-handlebars) |
+| Backend | Node.js 22 og Express 5, MVC |
+| Templates | Handlebars (express-handlebars) |
+| Styling | SCSS (Sass) |
 | Database | MySQL 8 |
-| ORM | Sequelize med migrations og seeders |
-| DAO | Rå SQL til særlige queries (admin-statistik) |
-| Login og roller | express-session, middleware til rolle- og adgangsstyring |
-| Hashing | bcrypt |
-| E-mail | Nodemailer |
-| Billedupload | Multer og Sharp |
-| Hosting | `SOON` |
+| ORM | Sequelize 6 med migrations og seeders |
+| Login | express-session og bcrypt |
+| E-mail | Nodemailer (SMTP) |
+| Billedupload | Multer, billeder i WebP |
+| Hosting | Hetzner Cloud, nginx og pm2 |
+| Lokal database | Docker (MySQL og phpMyAdmin) |
 
 ## Mappestruktur
 
 ```
 .
-├─ app.js                Express-opsætning
-├─ config/               database, mail og session
-├─ routes/               URL'er der peger på controllere
-├─ controllers/          styrer flowet mellem model og view
-├─ models/               Sequelize-modeller og relationer
-├─ dao/                  rå SQL til særlige queries
-├─ services/             mailservice, billedbehandling, ordrenummer
-├─ middleware/           login, roller, upload og fejlhåndtering
-├─ views/                Handlebars: layouts, partials, sider, admin, e-mails
-├─ public/               css, js og statiske billeder
-├─ uploads/              uploadede produktbilleder (ikke i Git)
-├─ migrations/           databaseskema
-├─ seeders/              demodata og testkonti
-├─ database/dump.sql     eksport af databasen
-└─ .env.example          eksempel på miljøvariabler
+├─ app.js                       Express-opsætning, sessioner og routing
+├─ database/
+│  └─ gamecreators.sql          Eksport af databasen inkl. testdata
+├─ .env.example                 Eksempel på miljøvariabler
+└─ src/
+   ├─ config/                   Databaseopsætning og mailer
+   ├─ routes/                   URL'er, der peger på controllere
+   ├─ controllers/              Produkter, ordrer, login, admin og kontakt
+   ├─ middleware/               Login- og rollekontrol, billedupload
+   ├─ models/                   Sequelize-modeller og relationer
+   ├─ migrations/               Databaseskema
+   ├─ seeders/                  Demodata og testkonti
+   ├─ services/                 Ordrebekræftelse på e-mail
+   ├─ views/                    Handlebars: layouts, partials, sider, admin, e-mails
+   └─ assets/                   SCSS, browser-JavaScript, billeder og ikoner
 ```
+
+## Datamodel
+
+Tabeller: `Users`, `Roles`, `Products`, `Brands`, `Categories`, `Colors`, `Conditions`, `Images`, `Stocks`, `StockMovements`, `Orders`, `OrderLines` og `Statuses`. ER-diagram og relationelt skema ligger i rapporten.
+
+- Databasen er normaliseret til tredje normalform.
+- En ordrelinje gemmer prisen på købstidspunktet.
+- Lagerbeholdningen ligger i `Stocks`, og hver ændring logges i `StockMovements`.
+- Gæster får en bruger med rollen Guest, så e-mail er ikke unik.
+- `invoiceNumber` på en ordre er unik og dannes som 1000 plus ordrens id.
 
 ## Kom i gang lokalt
 
-### Forudsætninger
-
-- Node.js `Version 22`
-- MySQL 8
-- En SMTP-konto til test, fx Mailtrap
-
-### Installation
+**Forudsætninger:** Node.js 22 eller nyere, MySQL 8 (for eksempel i Docker) og en SMTP-konto til test af e-mails.
 
 ```bash
-git clone [INDSÆT REPO-URL]
-cd [MAPPENAVN]
+git clone https://github.com/Dontosquare/webDev-semesterprojekt-e2026.git
+cd webDev-semesterprojekt-e2026
 npm install
-```
-
-### Miljøvariabler
-
-Kopiér eksempelfilen og udfyld værdierne:
-
-```bash
 cp .env.example .env
 ```
 
+Udfyld `.env`. `.env` er udelukket fra Git og må aldrig committes.
+
 | Variabel | Beskrivelse |
 | --- | --- |
-| `PORT` | Port serveren kører på |
-| `DB_HOST`, `DB_PORT` | Databaseserver |
-| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Database og login |
-| `SESSION_SECRET` | Lang tilfældig tekst til sessioner |
-| `SMTP_HOST`, `SMTP_PORT` | Mailserver |
-| `SMTP_USER`, `SMTP_PASS` | Mailserverens login |
-| `MAIL_FROM` | Afsenderadresse på ordrebekræftelser |
-
-`.env` er udelukket fra Git og må aldrig committes.
+| `PORT` | Port (standard 3000) |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Database |
+| `SESSION_SECRET` | Lang tilfældig tekst, der bruges til sessioner |
+| `SALT_ROUNDS` | bcrypt-runder (standard 10) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | E-mail |
+| `NODE_ENV` | `production` kræver HTTPS, fordi sessionscookies så er `secure` |
 
 ### Database
 
@@ -128,65 +135,59 @@ cp .env.example .env
 
 ```bash
 mysql -u <bruger> -p -e "CREATE DATABASE <databasenavn> CHARACTER SET utf8mb4;"
-mysql -u <bruger> -p <databasenavn> < database/dump.sql
+mysql -u <bruger> -p <databasenavn> < database/gamecreators.sql
 ```
 
-**Valg B: kør migrations og seeders**
+**Valg B: migrations og seeders** (køres fra mappen `src`)
 
 ```bash
+cd src
 npx sequelize-cli db:migrate
 npx sequelize-cli db:seed:all
 ```
 
-### Start serveren
+Seeders opretter også testkonti med svage adgangskoder.
+
+### Start
 
 ```bash
 npm start
 ```
 
-Åbn derefter `http://localhost:<PORT>`.
-
-## Datamodel
-
-Databasen består af tabellerne `roles`, `users`, `addresses`, `products`, `product_images`, `product_specs`, `games`, `product_games`, `cart_items`, `order_statuses`, `orders` og `order_items`. ER-diagrammet ligger i rapporten og som billedfil i `docs/er-diagram.png` (`[JUSTÉR STI]`).
-
-Ordreoprettelse sker i én transaktion: lager kontrolleres og trækkes, ordre og ordrelinjer oprettes, kurven tømmes, og først derefter sendes bekræftelsesmailen.
+Åbn `http://localhost:3000`. Til udvikling findes `npm run dev`, og ved ændringer i SCSS køres `npm run sass`.
 
 ## Roller og adgang
 
 | Rolle | Rettigheder |
 | --- | --- |
-| Kunde | Oprette konto og logge ind, bestille konsol, se egne ordrer og kontostatus |
-| Admin | Fuld adgang til produkter, ordrer og brugere samt opdatering af ordrestatus |
+| Gæst | Bestille uden login |
+| Kunde (User) | Logge ind, bestille, se egne ordrer |
+| Admin | Fuld adgang til produkter, ordrer og brugere |
 
-Adgang håndteres med middleware (`requireAuth` og `requireRole`), og alle `/admin`-ruter er beskyttet.
-
-## Sikkerhed
-
-- Adgangskoder hashes med bcrypt og gemmes aldrig i klartekst
-- Parametriserede queries via ORM og DAO
-- Sikre HTTP-headers, CSRF-beskyttelse og rate limiting på login
-- Inputvalidering på formularer
-- Kunder kan kun se egne ordrer
+Adgang håndteres i `src/middleware/authMiddleware.js`. Der er varianter til API-kald (svarer med JSON-fejl) og til sider (omdirigerer).
 
 ## Deployment
 
-Applikationen er deployet på `[PLATFORM]`. Miljøvariabler er sat i hostingplatformens indstillinger, og uploadede billeder gemmes på `[VEDVARENDE DISK ELLER SKYLAGER]`, så de overlever nye deployments.
+Applikationen kører på en Hetzner Cloud-server (Ubuntu) med Node.js 22, MySQL 8 og pm2, bag nginx som reverse proxy. Der er ikke sat HTTPS op, så siden kører på `http://91.99.232.110`.
 
-## Dokumentation
+Opdatering af serveren:
 
-Rapporten indeholder blandt andet:
-
-- brugermapping, observationsguide og interviewguide med refleksion
-- informationsarkitektur og refleksion over affordances
-- UI-design efter GRID-principper og mockups
-- valg af database, ER-diagram og normalisering
+```bash
+cd /var/www/gamecreators
+git pull
+pm2 restart gamecreators
+```
 
 ## Kendte begrænsninger
 
-- Der er ingen betalingsløsning; bestillinger gennemføres uden betaling, som casen foreskriver
-- `[TILFØJ EVENTUELLE ØVRIGE BEGRÆNSNINGER]`
+(Ret selv listen til, så den passer med det, I når.)
+
+- Ingen betalingsløsning, som casen foreskriver
+- Serveren kører uden HTTPS og domænenavn
+- Profilsiden (`/profile`) viser endnu ikke brugerens oplysninger
+- Admin-dashboardet viser endnu ikke rigtige tal
+- Seeders opretter også testkonti med svage adgangskoder
 
 ## Licens og brug
 
-Projektet er udviklet til undervisningsbrug. GameCreators ApS er en fiktiv virksomhed, og produktdata og billeder er leveret til casen.
+Projektet er udviklet til undervisningsbrug. GameCreators ApS er en fiktiv virksomhed.
